@@ -617,7 +617,8 @@
 
 /* ---------- 404 ---------- */
 .error-block {
-  padding: 88px 24px 104px;
+  padding-top: 88px;
+  padding-bottom: 104px;
   text-align: center;
 }
 

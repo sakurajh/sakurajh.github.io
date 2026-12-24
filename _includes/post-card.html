@@ -14,7 +14,7 @@
     </div>
     <div class="post-row-body">
       <div class="post-row-head">
-        <span class="chip">{{ cat_label }}</span>
+        {% if cat_label and cat_label != '' %}<span class="chip">{{ cat_label }}</span>{% endif %}
         <h3>{{ include.post.title }}</h3>
       </div>
       <p class="post-row-excerpt">{{ body | truncate: 180 }}</p>

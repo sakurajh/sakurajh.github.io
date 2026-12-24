@@ -146,6 +146,11 @@ a:hover { color: var(--accent-hover); }
   color: #ffffff;
 }
 
+[data-theme="dark"] .skip-link,
+[data-theme="dark"] .skip-link:focus {
+  color: #081513;
+}
+
 .wrap {
   width: 100%;
   max-width: var(--maxw);
@@ -634,7 +639,8 @@ a.chip:hover {
 
 /* ---------- 通用分区 ---------- */
 .section {
-  padding: 44px 0 12px;
+  padding-top: 44px;
+  padding-bottom: 12px;
 }
 
 .section-projects {
@@ -1707,7 +1713,7 @@ a.chip:hover {
   }
   .post-row-chevron { display: none; }
   .projects-strip { grid-template-columns: 1fr; }
-  .section { padding: 32px 0 8px; }
+  .section { padding-top: 32px; padding-bottom: 8px; }
   .post-layout { padding-top: 26px; padding-bottom: 56px; }
   .markdown-body { font-size: 15.5px; }
   .markdown-body pre { font-size: 12.5px; padding: 12px 14px; }

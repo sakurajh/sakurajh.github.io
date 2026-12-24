@@ -9,8 +9,8 @@
   <a class="post-feature-link" href="{{ include.post.url | relative_url }}">
     <div class="post-feature-body">
       <div class="post-feature-tags">
-        <span class="chip chip-signal">最新发表</span>
-        <span class="chip">{{ cat_label }}</span>
+        {% if paginator.page == 1 %}<span class="chip chip-signal">最新发表</span>{% endif %}
+        {% if cat_label and cat_label != '' %}<span class="chip">{{ cat_label }}</span>{% endif %}
       </div>
       <h3>{{ include.post.title }}</h3>
       <p class="post-feature-excerpt">{{ body | truncate: 220 }}</p>

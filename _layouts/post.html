@@ -9,8 +9,10 @@ layout: default
     {% include cat-label.html cat=cat0 %}
     <nav class="crumbs" aria-label="面包屑导航">
       <a href="{{ '/' | relative_url }}">首页</a>
+      {% if cat0 and cat_label != '' %}
       <span class="sep" aria-hidden="true">/</span>
       <a href="{{ '/categories.html' | relative_url }}#{{ cat0 }}">{{ cat_label }}</a>
+      {% endif %}
       <span class="sep" aria-hidden="true">/</span>
       <span class="cur">{{ page.title | truncate: 28 }}</span>
     </nav>
@@ -19,7 +21,7 @@ layout: default
       <div class="post-chips">
         {% assign cat = page.categories | first %}
         {% include cat-label.html cat=cat %}
-        <a class="chip" href="{{ '/categories.html' | relative_url }}#{{ cat }}">{{ cat_label }}</a>
+        {% if cat and cat_label != '' %}<a class="chip" href="{{ '/categories.html' | relative_url }}#{{ cat }}">{{ cat_label }}</a>{% endif %}
         {% for tag in page.tags %}<a class="chip chip-ghost" href="{{ '/tags.html' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}
       </div>
       <h1>{{ page.title }}</h1>
@@ -71,6 +73,7 @@ layout: default
     </div>
 
     {% assign cat = page.categories | first %}
+    {% if cat %}
     {% assign related = site.categories[cat] %}
     {% if related.size > 1 %}
     <section class="related">
@@ -86,6 +89,7 @@ layout: default
         {% endfor %}
       </div>
     </section>
+    {% endif %}
     {% endif %}
 
     {% if site.giscus.enabled %}
