@@ -5,7 +5,7 @@
 {% unless last_ch == '。' or last_ch == '！' or last_ch == '？' or last_ch == '.' or last_ch == '!' or last_ch == '?' or last_ch == '…' %}
   {% assign body = body | append: '…' %}
 {% endunless %}
-<article class="post-feature">
+<article class="post-feature" data-spotlight>
   <a class="post-feature-link" href="{{ include.post.url | relative_url }}">
     <div class="post-feature-body">
       <div class="post-feature-tags">

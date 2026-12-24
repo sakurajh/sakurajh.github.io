@@ -1,60 +1,85 @@
 ---
 layout: default
 ---
-<section class="hero">
+<section class="hero" id="heroStage">
+  <canvas class="hero-aurora" id="heroAurora" aria-hidden="true"></canvas>
+  <div class="hero-vignette" aria-hidden="true"></div>
+
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <div class="hero-status">
         <span class="status-led" aria-hidden="true"></span>
         <span>正在做：科学计算流程自动化 / 超算工具</span>
       </div>
+
       <h1 class="hero-title">赵华的实战技术笔记</h1>
-      <p class="hero-lead">热爱折腾代码的开发者——把重复劳动变成一键脚本，把想法做成能跑起来的东西。这里记录 STM32 硬件调试、Java 与 Spring Boot、MySQL 优化及 FastAPI 后端的真实踩坑与可运行方案。</p>
+      <p class="hero-tagline">STM32 嵌入式 · Java / Spring Boot · MySQL · FastAPI</p>
+      <p class="hero-lead">热爱折腾代码的开发者——把重复劳动变成一键脚本，把想法做成能跑起来的东西。每一篇都是可直接复现的问题排查链路与可运行代码。</p>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="{{ '/categories.html' | relative_url }}">翻翻文章</a>
-        <a class="btn btn-secondary" href="{{ '/projects.html' | relative_url }}">看我的项目</a>
-        <a class="btn btn-quiet" href="{{ '/archive.html' | relative_url }}">按时间线浏览</a>
+        <a class="btn btn-primary" data-magnetic href="{{ '/categories.html' | relative_url }}">翻翻文章</a>
+        <a class="btn btn-glass" data-magnetic href="{{ '/projects.html' | relative_url }}">看我的项目</a>
+        <a class="btn btn-quiet" href="{{ '/archive.html' | relative_url }}">时间线归档</a>
       </div>
 
-      <dl class="hero-metrics" aria-label="站点概览">
+      <dl class="hero-metrics" aria-label="站点数据">
         <div class="metric-item">
-          <dt>文章存档</dt>
-          <dd>{{ site.posts.size }} 篇</dd>
+          <dd><span class="metric-num" data-count="{{ site.posts.size }}">{{ site.posts.size }}</span><span class="metric-unit">+</span></dd>
+          <dt>实战技术长文</dt>
         </div>
         <div class="metric-item">
-          <dt>技术方向</dt>
-          <dd>{{ site.categories.size }} 个分类</dd>
+          <dd><span class="metric-num" data-count="{{ site.categories.size }}">{{ site.categories.size }}</span></dd>
+          <dt>核心技术领域</dt>
         </div>
         <div class="metric-item">
-          <dt>持续记录</dt>
-          <dd>自 {{ site.since }} 年起</dd>
+          <dd><span class="metric-num">{{ site.since }}–{{ site.time | date: '%Y' }}</span></dd>
+          <dt>持续记录与打磨</dt>
         </div>
       </dl>
     </div>
 
-    <aside class="bench-card" aria-label="作者名片">
-      <svg class="bench-trace" viewBox="0 0 280 180" fill="none" aria-hidden="true">
-        <path d="M18 28h56l16 16h74l14-14h84" stroke="currentColor" stroke-width="1"/>
-        <path d="M18 68h32l14 14h52l18 18h128" stroke="currentColor" stroke-width="1"/>
-        <path d="M142 18v26M196 30v48l18 18h48" stroke="currentColor" stroke-width="1"/>
-        <path d="M74 136h68l16-16h104" stroke="currentColor" stroke-width="1"/>
-        <circle cx="74" cy="28" r="3" stroke="currentColor" stroke-width="1"/>
-        <circle cx="164" cy="44" r="3" stroke="currentColor" stroke-width="1"/>
-        <circle cx="196" cy="78" r="3" stroke="currentColor" stroke-width="1"/>
-        <circle cx="142" cy="136" r="3" stroke="currentColor" stroke-width="1"/>
-        <rect x="220" y="114" width="28" height="18" rx="2" stroke="currentColor" stroke-width="1"/>
-      </svg>
+    <aside class="bench-card" id="heroWorkbench" data-spotlight aria-label="作者工作台名片">
+      <div class="bench-chrome">
+        <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="chrome-label">WORKBENCH // SAKURA.WORK.GD</span>
+        <span class="chrome-live"><i aria-hidden="true"></i>LIVE</span>
+      </div>
 
       <div class="bench-head">
-        <img class="bench-avatar" src="{{ site.avatar | relative_url }}" alt="{{ site.author }}" width="72" height="72">
+        <div class="avatar-bezel">
+          <img class="bench-avatar" src="{{ site.avatar | relative_url }}" alt="{{ site.author }}" width="72" height="72">
+        </div>
         <div class="bench-identity">
           <div class="bench-name">{{ site.author }} <span>/ {{ site.nickname }}</span></div>
           <p class="bench-role">嵌入式 / Web 后端 / 科学计算</p>
         </div>
       </div>
 
-      <div class="bench-topics" aria-label="常用分类直达">
+      <div class="bench-scope" aria-hidden="true">
+        <svg viewBox="0 0 360 72" fill="none" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="scopeWaveA" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#2997FF" stop-opacity="0.25"/>
+              <stop offset="50%" stop-color="#38BDF8" stop-opacity="1"/>
+              <stop offset="100%" stop-color="#34D399" stop-opacity="0.85"/>
+            </linearGradient>
+            <linearGradient id="scopeFillA" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="currentColor" stroke-opacity="0.08" stroke-width="1">
+            <path d="M0 18h360M0 36h360M0 54h360"/>
+            <path d="M60 0v72M120 0v72M180 0v72M240 0v72M300 0v72"/>
+          </g>
+          <path d="M0 44 C 20 44, 28 16, 48 16 C 68 16, 76 56, 96 56 C 116 56, 124 20, 146 20 C 168 20, 176 52, 198 52 C 220 52, 228 18, 252 18 C 276 18, 284 54, 306 54 C 326 54, 338 28, 360 32 L 360 72 L 0 72 Z" fill="url(#scopeFillA)"/>
+          <path class="scope-line-a" d="M0 44 C 20 44, 28 16, 48 16 C 68 16, 76 56, 96 56 C 116 56, 124 20, 146 20 C 168 20, 176 52, 198 52 C 220 52, 228 18, 252 18 C 276 18, 284 54, 306 54 C 326 54, 338 28, 360 32" stroke="url(#scopeWaveA)" stroke-width="2" stroke-linecap="round"/>
+          <path class="scope-line-b" d="M0 50 C 36 50, 56 32, 94 36 C 132 40, 158 54, 196 38 C 234 22, 268 48, 308 40 C 332 36, 346 32, 360 34" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.35" stroke-dasharray="4 4"/>
+        </svg>
+        <span class="scope-caption">CH1: STM32 DMA 2kHz · CH2: FASTAPI MCP</span>
+      </div>
+
+      <div class="bench-topics" aria-label="技术分类直达">
         <a href="{{ '/categories.html' | relative_url }}#软件实战">软件实战</a>
         <a href="{{ '/categories.html' | relative_url }}#硬件设计">硬件设计</a>
         <a href="{{ '/categories.html' | relative_url }}#踩坑修复">踩坑修复</a>
@@ -83,9 +108,12 @@ layout: default
   </div>
 </section>
 
-<section class="wrap section">
+<section class="wrap section reveal-up">
   <div class="section-head">
-    <h2>最新文章</h2>
+    <div>
+      <h2>最新文章</h2>
+      <p class="section-desc">聚焦工程排查现场、协议拆解与软硬件实战验证</p>
+    </div>
     <a class="section-more" href="{{ '/categories.html' | relative_url }}">按分类查看全部</a>
   </div>
 
@@ -101,22 +129,31 @@ layout: default
   {% include pager.html %}
 </section>
 
-<section class="wrap section section-projects">
+<section class="wrap section section-projects reveal-up">
   <div class="section-head">
-    <h2>精选项目</h2>
+    <div>
+      <h2>精选开源项目</h2>
+      <p class="section-desc">从超算调度、分子动力学工作流到全栈应用与摄影志</p>
+    </div>
     <a class="section-more" href="{{ '/projects.html' | relative_url }}">查看全部 {{ site.data.projects.size }} 个项目</a>
   </div>
-  <div class="projects-strip">
+  <div class="projects-bento">
     {% for p in site.data.projects %}
       {% if p.featured %}
-      <article class="strip-card">
-        <div class="strip-top">
-          <span class="lang-dot" style="background: {{ p.color }}"></span>
-          <span>{{ p.lang }}</span>
+      <article class="bento-card" data-spotlight>
+        {% include project-art.html repo=p.repo %}
+        <div class="bento-body">
+          <div class="strip-top">
+            <span class="lang-dot" style="background: {{ p.color }}"></span>
+            <span>{{ p.lang }}</span>
+            <span class="bento-tags-inline">
+              {% for t in p.tags limit:2 %}<em>{{ t }}</em>{% endfor %}
+            </span>
+          </div>
+          <h3><a href="https://github.com/sakurajh/{{ p.repo }}" target="_blank" rel="noopener">{{ p.name }}</a></h3>
+          <p>{{ p.desc }}</p>
+          <a class="strip-link" href="https://github.com/sakurajh/{{ p.repo }}" target="_blank" rel="noopener">查看 GitHub 源码</a>
         </div>
-        <h3><a href="https://github.com/sakurajh/{{ p.repo }}" target="_blank" rel="noopener">{{ p.name }}</a></h3>
-        <p>{{ p.desc }}</p>
-        <a class="strip-link" href="https://github.com/sakurajh/{{ p.repo }}" target="_blank" rel="noopener">查看源码</a>
       </article>
       {% endif %}
     {% endfor %}

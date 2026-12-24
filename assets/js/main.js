@@ -68,7 +68,7 @@
     });
   }
 
-  /* ------------------------- 站内搜索 ------------------------- */
+  /* ------------------------- 站内搜索（命令面板） ------------------------- */
   var modal = $('#searchModal');
   var input = $('#searchInput');
   var resultsBox = $('#searchResults');
@@ -208,7 +208,7 @@
         if (h.tagName === 'H3') a.className = 'toc-h3';
         a.addEventListener('click', function (e) {
           e.preventDefault();
-          var top = h.getBoundingClientRect().top + window.pageYOffset - 76;
+          var top = h.getBoundingClientRect().top + window.pageYOffset - 78;
           window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
           history.replaceState(null, '', '#' + h.id);
         });
@@ -219,7 +219,7 @@
       var spy = function () {
         var current = null;
         heads.forEach(function (h, i) {
-          if (h.getBoundingClientRect().top < 120) current = i;
+          if (h.getBoundingClientRect().top < 124) current = i;
         });
         links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
       };
@@ -228,7 +228,7 @@
     }
   }
 
-  /* ------------------------- 统一代码块增强（顶栏 + 精准行号 + 原始复制 + 折叠） ------------------------- */
+  /* ------------------------- 统一代码块增强（macOS 暗黑玻璃窗 + 精准单倍行距行号 + 原文复制 + 折叠） ------------------------- */
   var LANG_MAP = {
     plaintext: 'Text', text: 'Text', txt: 'Text',
     python: 'Python', py: 'Python',
@@ -255,11 +255,8 @@
       var tagRe = /<(\/?)span\b([^>]*)>/gi;
       var m;
       while ((m = tagRe.exec(line)) !== null) {
-        if (m[1] === '/') {
-          openStack.pop();
-        } else {
-          openStack.push('<span' + m[2] + '>');
-        }
+        if (m[1] === '/') openStack.pop();
+        else openStack.push('<span' + m[2] + '>');
       }
       var suffix = '';
       for (var i = 0; i < openStack.length; i++) suffix += '</span>';
@@ -288,7 +285,7 @@
   }
 
   if (article) {
-    /* 1. 响应式表格包裹 */
+    /* 1. 响应式表格包装 */
     $$('table', article).forEach(function (tbl) {
       if (tbl.parentElement && tbl.parentElement.classList.contains('table-scroll')) return;
       var wrap = document.createElement('div');
@@ -297,14 +294,14 @@
       wrap.appendChild(tbl);
     });
 
-    /* 2. 图片：懒加载 + 点击放大 */
+    /* 2. 图片懒加载与灯箱 */
     $$('img', article).forEach(function (img) {
       if (!img.getAttribute('loading')) img.setAttribute('loading', 'lazy');
       if (!img.getAttribute('decoding')) img.setAttribute('decoding', 'async');
       img.addEventListener('click', function () { openLightbox(img.src, img.alt); });
     });
 
-    /* 3. 代码块统一处理 */
+    /* 3. 代码块统一增强 */
     $$('pre code', article).forEach(function (code) {
       var pre = code.parentElement;
       if (!pre || pre.dataset.codeEnhanced === '1') return;
@@ -316,7 +313,6 @@
         ? pre.parentElement
         : pre;
 
-      /* 若为裸 <pre><code>，补一层容器以统一外观 */
       if (!shell) {
         shell = document.createElement('div');
         shell.className = 'language-plaintext highlighter-rouge';
@@ -327,17 +323,20 @@
         highlightBox.appendChild(pre);
       }
 
-      /* 识别语言 */
       var langMatch = (shell.className || '').match(/language-([\w+#-]+)/i);
       var rawLang = langMatch ? langMatch[1].toLowerCase() : 'text';
       var langLabel = LANG_MAP[rawLang] || rawLang.toUpperCase();
 
-      /* 顶栏：语言标识 + 复制按钮（独立于横向滚动区域） */
       var head = document.createElement('div');
       head.className = 'code-head';
+      var left = document.createElement('span');
+      left.className = 'code-head-left';
+      left.innerHTML = '<span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>';
       var langSpan = document.createElement('span');
       langSpan.className = 'code-lang';
       langSpan.textContent = langLabel;
+      left.appendChild(langSpan);
+
       var copyBtn = document.createElement('button');
       copyBtn.className = 'copy-btn';
       copyBtn.type = 'button';
@@ -352,11 +351,11 @@
           }, 1600);
         });
       });
-      head.appendChild(langSpan);
+
+      head.appendChild(left);
       head.appendChild(copyBtn);
       highlightBox.parentNode.insertBefore(head, highlightBox);
 
-      /* 行号包装：用空字符串连接 .cl（修复 <pre> 内双倍换行与 ASCII 树断裂） */
       var html = code.innerHTML;
       var lineCount = 1;
       if (html.indexOf('\n') > -1) {
@@ -366,7 +365,6 @@
         highlightBox.classList.add('has-lines');
       }
 
-      /* 超过 32 行默认折叠 */
       if (lineCount > 32) {
         highlightBox.classList.add('is-collapsed');
         var toggle = document.createElement('button');
@@ -400,11 +398,9 @@
     document.body.style.overflow = '';
   }
 
-  if (lightbox) {
-    lightbox.addEventListener('click', closeLightbox);
-  }
+  if (lightbox) lightbox.addEventListener('click', closeLightbox);
 
-  /* ------------------------- 全局键盘快捷键 ------------------------- */
+  /* ------------------------- 全局快捷键 ------------------------- */
   document.addEventListener('keydown', function (e) {
     var tag = (document.activeElement && document.activeElement.tagName) || '';
     var typing = tag === 'INPUT' || tag === 'TEXTAREA';
