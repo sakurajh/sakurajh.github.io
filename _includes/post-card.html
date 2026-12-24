@@ -6,7 +6,7 @@
   {% assign body = body | append: '…' %}
 {% endunless %}
 {% assign words = include.post.content | strip_html | size %}
-<article class="post-row">
+<article class="post-row motion-reveal">
   <a class="post-row-link" href="{{ include.post.url | relative_url }}" aria-label="{{ include.post.title }}">
     <div class="post-row-date">
       <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: '%Y-%m-%d' }}</time>

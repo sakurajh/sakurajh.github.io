@@ -780,6 +780,12 @@
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
+  .keynote-track { height: auto !important; min-height: 0 !important; }
+  .keynote-sticky { position: relative !important; height: auto !important; min-height: 0 !important; padding: 64px 24px 40px !important; }
+  .motion-reveal.is-pre-enter { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .hl-copy { opacity: 1 !important; transform: none !important; }
+  .hl-visual img { transform: none !important; }
+  .hl-dot.is-active::after { transform: scaleX(1) !important; }
 }
 
 @media print {

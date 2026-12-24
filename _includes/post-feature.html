@@ -5,21 +5,36 @@
 {% unless last_ch == '。' or last_ch == '！' or last_ch == '？' or last_ch == '.' or last_ch == '!' or last_ch == '?' or last_ch == '…' %}
   {% assign body = body | append: '…' %}
 {% endunless %}
-<section class="keynote-band" aria-label="主推文章">
-  <div class="keynote-copy">
-    <p class="keynote-kicker">
-      {% if paginator.page == 1 %}最新发表{% endif %}
-      {% if paginator.page == 1 and cat_label and cat_label != '' %} · {% endif %}
-      {% if cat_label and cat_label != '' %}{{ cat_label }}{% endif %}
-    </p>
-    <h2 class="keynote-title">{{ include.post.title }}</h2>
-    <p class="keynote-sub">{{ body | truncate: 96 }}</p>
-    <div class="apple-cta-row">
-      <a class="pill-solid" href="{{ include.post.url | relative_url }}">阅读全文</a>
-      <a class="pill-outline-dark" href="{{ '/categories.html' | relative_url }}">全部 {{ site.posts.size }} 篇</a>
+<section class="keynote-track" id="keynoteTrack" data-nav-dark aria-label="主推文章剧场">
+  <div class="keynote-sticky" id="keynoteSticky">
+    <canvas class="keynote-canvas" id="keynoteCanvas" aria-hidden="true"></canvas>
+
+    <div class="keynote-copy">
+      <p class="keynote-kicker" data-lit="0">
+        {% if paginator.page == 1 %}最新发表{% endif %}
+        {% if paginator.page == 1 and cat_label and cat_label != '' %} · {% endif %}
+        {% if cat_label and cat_label != '' %}{{ cat_label }}{% endif %}
+      </p>
+      <h2 class="keynote-title" data-lit="1">{{ include.post.title }}</h2>
+      <p class="keynote-sub" data-lit="2">{{ body | truncate: 96 }}</p>
+      <div class="apple-cta-row keynote-cta" data-lit="3">
+        <a class="pill-solid" href="{{ include.post.url | relative_url }}">阅读全文</a>
+        <a class="pill-outline-dark" href="{{ '/categories.html' | relative_url }}">全部 {{ site.posts.size }} 篇</a>
+      </div>
     </div>
-  </div>
-  <div class="keynote-media">
-    <img src="{{ '/assets/img/showcase/lead-silicon-dark.webp' | relative_url }}" alt="最新技术文章主视觉" loading="eager" decoding="async">
+
+    <div class="keynote-media">
+      <div class="keynote-chip-stage" id="keynoteChip">
+        <img src="{{ '/assets/img/showcase/lead-silicon-dark.webp' | relative_url }}" alt="最新技术文章主视觉" loading="eager" decoding="async">
+        <span class="keynote-sheen" id="keynoteSheen" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="keynote-hud" aria-hidden="true">
+      <span class="kh-step">01</span>
+      <span class="kh-bar"><i id="keynoteProgress"></i></span>
+      <span class="kh-step">03</span>
+      <span class="kh-phase" id="keynotePhase">底层架构拆解</span>
+    </div>
   </div>
 </section>
