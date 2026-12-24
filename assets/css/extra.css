@@ -782,9 +782,13 @@
   }
   .keynote-track { height: auto !important; min-height: 0 !important; }
   .keynote-sticky { position: relative !important; height: auto !important; min-height: 0 !important; padding: 64px 24px 40px !important; }
+  .lit-sweep { background: none !important; -webkit-text-fill-color: currentColor !important; color: var(--lit-hi, #f5f5f7) !important; }
+  .k-pin { opacity: 1 !important; transform: none !important; }
+  .k-pin-line { transform: scaleX(1) !important; }
+  .curtain-stage { clip-path: none !important; }
   .motion-reveal.is-pre-enter { opacity: 1 !important; transform: none !important; clip-path: none !important; }
   .hl-copy { opacity: 1 !important; transform: none !important; }
-  .hl-visual img { transform: none !important; }
+  .hl-visual img { transform: none !important; filter: none !important; }
   .hl-dot.is-active::after { transform: scaleX(1) !important; }
 }
 

@@ -39,8 +39,42 @@
   var keynoteProg = document.getElementById('keynoteProgress');
   var keynotePhase = document.getElementById('keynotePhase');
   var keynoteLits = Array.prototype.slice.call(document.querySelectorAll('#keynoteTrack [data-lit]'));
+  var keynotePins = Array.prototype.slice.call(document.querySelectorAll('#keynoteTrack [data-pin]'));
   var darkBands = Array.prototype.slice.call(document.querySelectorAll('[data-nav-dark]'));
   var parallaxMedia = Array.prototype.slice.call(document.querySelectorAll('[data-parallax-media]'));
+  var curtainStages = Array.prototype.slice.call(document.querySelectorAll('[data-curtain]'));
+
+  /* Apple iphone-air 底部悬浮变形章节胶囊 */
+  var floatingDock = document.getElementById('floatingDock');
+  var dockLabel = document.getElementById('dockLabel');
+  var dockToggle = document.getElementById('dockToggle');
+  var dockPopover = document.getElementById('dockPopover');
+  var dockSections = Array.prototype.slice.call(document.querySelectorAll('[data-dock-chapter]'));
+  var dockLinks = dockPopover ? Array.prototype.slice.call(dockPopover.querySelectorAll('[data-dock-target]')) : [];
+  var activeChapter = '';
+  var morphTimer = null;
+
+  if (floatingDock && dockToggle && dockPopover) {
+    var closeDockPopover = function () {
+      dockPopover.hidden = true;
+      dockToggle.setAttribute('aria-expanded', 'false');
+    };
+    dockToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = dockPopover.hidden;
+      dockPopover.hidden = !open;
+      dockToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    dockPopover.addEventListener('click', function (e) {
+      if (e.target.closest('a')) closeDockPopover();
+    });
+    document.addEventListener('click', function (e) {
+      if (!dockPopover.hidden && !floatingDock.contains(e.target)) closeDockPopover();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !dockPopover.hidden) closeDockPopover();
+    });
+  }
 
   /* 指针 3D 轨道状态（仅精细指针桌面端） */
   var ptrX = 0, ptrY = 0, curPtrX = 0, curPtrY = 0;
@@ -156,13 +190,54 @@
 
   var applyMotionFrame = function (now) {
     /* 1) 自适应导航栏：跨越纯黑剧场自动切换深色玻璃（不受 reduced-motion 限制，纯状态切换） */
-    if (header && darkBands.length) {
-      var overDark = false;
+    var overDark = false;
+    var dockOverDark = false;
+    var vhNow = window.innerHeight || 900;
+    if (darkBands.length) {
       for (var d = 0; d < darkBands.length; d++) {
         var dr = darkBands[d].getBoundingClientRect();
-        if (dr.top <= 48 && dr.bottom >= 24) { overDark = true; break; }
+        if (dr.top <= 48 && dr.bottom >= 24) overDark = true;
+        if (dr.top <= vhNow - 44 && dr.bottom >= vhNow - 24) dockOverDark = true;
       }
-      header.classList.toggle('is-over-dark', overDark);
+      if (header) header.classList.toggle('is-over-dark', overDark);
+    }
+
+    /* 1.5) Apple iphone-air 底部悬浮液态玻璃章节胶囊 */
+    if (floatingDock && dockSections.length) {
+      var dockShow = window.scrollY > 420;
+      floatingDock.classList.toggle('is-visible', dockShow);
+      floatingDock.setAttribute('aria-hidden', dockShow ? 'false' : 'true');
+      floatingDock.classList.toggle('is-dark', dockOverDark);
+      if (!dockShow && dockPopover && !dockPopover.hidden) {
+        dockPopover.hidden = true;
+        if (dockToggle) dockToggle.setAttribute('aria-expanded', 'false');
+      }
+
+      var chosen = dockSections[0].getAttribute('data-dock-chapter') || '';
+      var anchorY = vhNow * 0.42;
+      for (var si = 0; si < dockSections.length; si++) {
+        if (dockSections[si].getBoundingClientRect().top <= anchorY) {
+          chosen = dockSections[si].getAttribute('data-dock-chapter') || chosen;
+        }
+      }
+      if (chosen && chosen !== activeChapter) {
+        activeChapter = chosen;
+        if (dockLabel) {
+          if (reduceMotion) {
+            dockLabel.textContent = chosen;
+          } else {
+            dockLabel.classList.add('is-morphing');
+            clearTimeout(morphTimer);
+            morphTimer = setTimeout(function () {
+              dockLabel.textContent = activeChapter;
+              dockLabel.classList.remove('is-morphing');
+            }, 130);
+          }
+        }
+        for (var dl = 0; dl < dockLinks.length; dl++) {
+          dockLinks[dl].classList.toggle('is-current', dockLinks[dl].getAttribute('data-dock-target') === chosen);
+        }
+      }
     }
 
     /* 2) 顶栏细滚动进度条（文章页优先使用专属阅读进度条 #progressBar） */
@@ -239,27 +314,38 @@
         keynotePhase.textContent = keynoteP < 0.34 ? '底层架构拆解' : (keynoteP < 0.72 ? '核心链路实测' : '点击深入全文');
       }
 
-      /* 逐句点亮（p=0 时依然清晰可读，随滚动逐层提亮至 1.0） */
-      var windows = [
-        [0.0, 0.25, 0.58],
-        [0.08, 0.42, 0.52],
-        [0.24, 0.62, 0.36],
-        [0.42, 0.78, 0.40]
+      /* Apple 标志性自左向右渐变点亮（--fill: 0% -> 100%）+ CTA 渐亮 */
+      var sweepWindows = [
+        [0.0, 0.30],
+        [0.05, 0.56],
+        [0.24, 0.78],
+        [0.42, 0.80]
       ];
       for (var li = 0; li < keynoteLits.length; li++) {
-        var cfg = windows[li] || [0.1, 0.6, 0.4];
-        var lit = smoothstep(cfg[0], cfg[1], keynoteP);
-        var op = cfg[2] + (1 - cfg[2]) * lit;
-        var ty = (1 - lit) * 16;
-        keynoteLits[li].style.opacity = op.toFixed(3);
-        keynoteLits[li].style.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0)';
+        var win = sweepWindows[li] || [0.1, 0.7];
+        var lit = smoothstep(win[0], win[1], keynoteP);
+        var ty = (1 - lit) * 14;
+        if (keynoteLits[li].classList.contains('lit-sweep')) {
+          keynoteLits[li].style.setProperty('--fill', (lit * 100).toFixed(1) + '%');
+          keynoteLits[li].style.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0)';
+        } else {
+          keynoteLits[li].style.opacity = (0.42 + 0.58 * lit).toFixed(3);
+          keynoteLits[li].style.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0)';
+        }
       }
+
+      /* 3 个 Apple Silicon 架构标注针脚顺次点亮（p=0.22 / 0.50 / 0.76） */
+      for (var kpIdx = 0; kpIdx < keynotePins.length; kpIdx++) {
+        var pinAt = parseFloat(keynotePins[kpIdx].getAttribute('data-pin-at') || '0.3');
+        keynotePins[kpIdx].classList.toggle('is-lit', keynoteP >= pinAt);
+      }
+
       if (kVisible && !document.hidden) drawKeynoteCanvas(now, keynoteP);
     } else if (kVisible && !document.hidden) {
       drawKeynoteCanvas(now, 0.5);
     }
 
-    /* 5) 2-Up 50/50 硬件渲染连续滚动视差 */
+    /* 5) 2-Up 50/50 硬件渲染连续滚动视差 + 华为 Mate X8 帷幕展开 */
     var vh = window.innerHeight || 900;
     for (var pi = 0; pi < parallaxMedia.length; pi++) {
       var el = parallaxMedia[pi];
@@ -269,6 +355,20 @@
       var py = 46 - 80 * vp;
       var ps = 0.90 + 0.17 * vp;
       el.style.transform = 'translate3d(0,' + py.toFixed(1) + 'px,0) scale(' + ps.toFixed(4) + ')';
+    }
+    for (var ci = 0; ci < curtainStages.length; ci++) {
+      var cEl = curtainStages[ci];
+      var cr = cEl.getBoundingClientRect();
+      if (cr.bottom < -60 || cr.top > vh + 160) continue;
+      var cp = smoothstep(0, 1, clamp((vh - cr.top) / (vh * 0.62), 0, 1));
+      if (cp >= 0.995) {
+        cEl.style.clipPath = 'inset(0% 0% 0% 0% round 0px)';
+      } else {
+        var iv = (3 * (1 - cp)).toFixed(2);
+        var ih = (2.5 * (1 - cp)).toFixed(2);
+        var rd = (28 * (1 - cp)).toFixed(1);
+        cEl.style.clipPath = 'inset(' + iv + '% ' + ih + '% ' + iv + '% ' + ih + '% round ' + rd + 'px)';
+      }
     }
   };
 

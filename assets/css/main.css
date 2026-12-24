@@ -808,7 +808,7 @@ a:hover { text-decoration: underline; }
   top: 0;
   height: 100vh;
   min-height: 680px;
-  padding: 76px 24px 44px;
+  padding: 68px 24px 86px;
   background: #000000;
   overflow: hidden;
   display: flex;
@@ -842,6 +842,23 @@ a:hover { text-decoration: underline; }
   transition: opacity 0.16s linear;
 }
 
+/* Apple 标志性自左向右渐变点亮文字 */
+.lit-sweep {
+  background-image: linear-gradient(
+    90deg,
+    var(--lit-hi, #f5f5f7) var(--fill, 18%),
+    var(--lit-lo, rgba(245, 245, 247, 0.24)) calc(var(--fill, 18%) + 12%)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.keynote-kicker.lit-sweep { --lit-hi: #38bdf8; --lit-lo: rgba(134, 134, 139, 0.34); }
+.keynote-title.lit-sweep  { --lit-hi: #ffffff; --lit-lo: rgba(245, 245, 247, 0.26); }
+.keynote-sub.lit-sweep    { --lit-hi: #d2d2d7; --lit-lo: rgba(161, 161, 166, 0.26); }
+
 .keynote-kicker {
   margin: 0 0 10px;
   font-size: 15px;
@@ -867,19 +884,125 @@ a:hover { text-decoration: underline; }
   color: #a1a1a6;
 }
 
+.keynote-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1120px;
+  flex: 1;
+  min-height: 240px;
+  max-height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .keynote-media {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 980px;
-  flex: 1;
-  min-height: 240px;
-  max-height: 410px;
+  max-width: 920px;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   perspective: 1200px;
   mix-blend-mode: lighten;
+}
+
+/* Apple Silicon / Huawei Kirin 芯片架构标注针脚 */
+.keynote-pins {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.k-pin {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.16;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.k-pin.is-lit {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.k-pin-tl { top: 18%; left: 16px; text-align: right; }
+.k-pin-tr { top: 24%; right: 16px; text-align: left; }
+.k-pin-bl { bottom: 14%; left: 16px; text-align: right; }
+
+.k-pin-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  background: rgba(18, 20, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.k-pin.is-lit .k-pin-body {
+  border-color: rgba(56, 189, 248, 0.38);
+  box-shadow: 0 10px 28px -12px rgba(0, 113, 227, 0.45);
+}
+
+.k-pin-body strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f5f5f7;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.k-pin-body span {
+  font-size: 11.5px;
+  color: #a1a1a6;
+  white-space: nowrap;
+}
+
+.k-pin-line {
+  position: relative;
+  width: 68px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0.85));
+  transform-origin: left center;
+  transform: scaleX(0.35);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.k-pin-tr .k-pin-line {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.85), rgba(56, 189, 248, 0.18));
+  transform-origin: right center;
+}
+
+.k-pin.is-lit .k-pin-line {
+  transform: scaleX(1);
+}
+
+.k-pin-line i {
+  position: absolute;
+  top: 50%;
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  transform: translateY(-50%);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+}
+
+.k-pin-tr .k-pin-line i {
+  right: auto;
+  left: -3px;
 }
 
 .keynote-chip-stage {
@@ -1079,6 +1202,11 @@ a:hover { text-decoration: underline; }
   transform: translate3d(120%, 0, 0);
 }
 
+/* 华为 Mate X8 圆角帷幕展开舞台 */
+.curtain-stage {
+  will-change: clip-path;
+}
+
 /* 渐进入场（默认可见，仅视口下方触发，绝无卡死陷阱） */
 .motion-reveal {
   opacity: 1;
@@ -1217,11 +1345,15 @@ a:hover { text-decoration: underline; }
   height: 100%;
   object-fit: contain;
   padding: 12px;
+  filter: blur(6px);
   transform: scale(1.09);
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, filter;
 }
 
 .hl-slide.is-active-slide .hl-visual img {
+  filter: blur(0px);
   transform: scale(1);
 }
 
@@ -2001,6 +2133,161 @@ a:hover { text-decoration: underline; }
 .search-item span { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .search-item mark { background: var(--signal-soft); color: var(--signal-ink); border-radius: 3px; padding: 0 2px; }
 
+/* ---------- Apple iphone-air 底部悬浮液态玻璃变形章节胶囊 ---------- */
+.floating-dock {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  z-index: 48;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate3d(-50%, 24px, 0) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.32s ease;
+}
+
+.floating-dock.is-visible {
+  transform: translate3d(-50%, 0, 0) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 5px 5px 5px 16px;
+  border-radius: 999px;
+  background: rgba(245, 245, 247, 0.80);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  color: #1d1d1f;
+  transition: background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.floating-dock.is-dark .dock-pill,
+[data-theme="dark"] .dock-pill {
+  background: rgba(26, 26, 30, 0.82);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f5f5f7;
+  box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.76), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.dock-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0071e3;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.20);
+  flex-shrink: 0;
+}
+
+.dock-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  min-width: 62px;
+  text-align: left;
+  white-space: nowrap;
+  transition: opacity 0.18s ease, transform 0.22s ease;
+}
+
+.dock-label.is-morphing {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.dock-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0071e3;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dock-btn:hover { background: #0077ed; }
+.dock-btn[aria-expanded="true"] svg { transform: rotate(45deg); }
+.dock-btn svg { transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+
+.dock-popover {
+  margin-bottom: 10px;
+  min-width: 196px;
+  padding: 6px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  box-shadow: 0 22px 54px -14px rgba(0, 0, 0, 0.26);
+}
+
+.floating-dock.is-dark .dock-popover,
+[data-theme="dark"] .dock-popover {
+  background: rgba(24, 24, 28, 0.90);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.84);
+}
+
+.dock-popover a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #1d1d1f;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.floating-dock.is-dark .dock-popover a,
+[data-theme="dark"] .dock-popover a {
+  color: #e5e5ea;
+}
+
+.dock-popover a span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #86868b;
+}
+
+.dock-popover a:hover,
+.dock-popover a.is-current {
+  background: rgba(0, 113, 227, 0.12);
+  color: #0071e3;
+  text-decoration: none;
+}
+
+.floating-dock.is-dark .dock-popover a:hover,
+.floating-dock.is-dark .dock-popover a.is-current,
+[data-theme="dark"] .dock-popover a:hover,
+[data-theme="dark"] .dock-popover a.is-current {
+  background: rgba(41, 151, 255, 0.18);
+  color: #2997ff;
+}
+
+.dock-popover .dock-top-link {
+  margin-top: 4px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(128, 128, 136, 0.18);
+  border-radius: 0 0 12px 12px;
+}
+
 /* ---------- 回到顶部 & 灯箱 ---------- */
 .to-top {
   position: fixed;
@@ -2084,6 +2371,7 @@ a:hover { text-decoration: underline; }
 @media (max-width: 1040px) {
   .post-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .post-aside { display: none; }
+  .k-pin-line { width: 32px; }
 }
 
 @media (max-width: 900px) {
@@ -2104,8 +2392,18 @@ a:hover { text-decoration: underline; }
   .keynote-track { height: auto; min-height: 0; }
   .keynote-sticky { position: relative; top: auto; height: auto; min-height: 0; padding: 48px 18px 28px; gap: 18px; }
   .keynote-title { font-size: 28px; }
-  .keynote-media { height: 220px; min-height: 200px; flex: none; }
+  .keynote-stage { height: 220px; min-height: 200px; flex: none; }
+  .keynote-pins { display: none; }
   .keynote-hud { display: none; }
+  .lit-sweep {
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: var(--lit-hi, #f5f5f7) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .floating-dock { display: none; }
 }
 
 @media (max-width: 720px) {

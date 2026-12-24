@@ -92,9 +92,9 @@ layout: default
   {% include post-feature.html post=feat %}
 {% endif %}
 
-<!-- Band 3A: 100vw Apple 经典 2-Up 50/50 满幅开源项目双拼矩阵（视差 + 3D 悬停） -->
-<section class="promo-grid-band" aria-label="精选开源项目展示">
-  <div class="promo-grid">
+<!-- Band 3A: 100vw Apple 经典 2-Up 50/50 满幅开源项目双拼矩阵（华为帷幕展开 + 视差 + 3D 悬停） -->
+<section class="promo-grid-band" id="projectsBand" data-dock-chapter="开源项目" aria-label="精选开源项目展示">
+  <div class="promo-grid curtain-stage" data-curtain>
     {% for p in site.data.projects %}
       {% if p.featured %}
         {% assign tile_theme = 'tile-dark' %}
@@ -135,7 +135,7 @@ layout: default
 </section>
 
 <!-- Band 3B: 100vw Apple 发布会「先刷重点」实时进度填充横向轮播 -->
-<section class="highlights-band" id="highlights" aria-label="技术专栏先刷重点">
+<section class="highlights-band curtain-stage" id="highlights" data-dock-chapter="先刷重点" data-curtain aria-label="技术专栏先刷重点">
   <div class="highlights-header motion-reveal">
     <h2>先刷重点</h2>
     <a class="apple-link" href="{{ '/categories.html' | relative_url }}">查看全部 {{ site.categories.size }} 个分类 ❯</a>
@@ -204,7 +204,7 @@ layout: default
 </section>
 
 <!-- Band 4: #FFFFFF Apple Newsroom 极简文章目录 + 极简作者条 -->
-<section class="newsroom-band" id="latest">
+<section class="newsroom-band" id="latest" data-dock-chapter="最新文章">
   <div class="newsroom-wrap">
     <div class="newsroom-head motion-reveal">
       <h2>近期文章</h2>
@@ -237,3 +237,21 @@ layout: default
     </aside>
   </div>
 </section>
+
+<!-- Apple iphone-air 底部悬浮液态玻璃变形章节胶囊 -->
+<nav class="floating-dock" id="floatingDock" aria-label="章节快速导航" aria-hidden="true">
+  <div class="dock-popover" id="dockPopover" hidden>
+    <a href="#keynoteTrack" data-dock-target="精选导读"><span>01</span>精选导读</a>
+    <a href="#projectsBand" data-dock-target="开源项目"><span>02</span>开源项目</a>
+    <a href="#highlights" data-dock-target="先刷重点"><span>03</span>先刷重点</a>
+    <a href="#latest" data-dock-target="最新文章"><span>04</span>最新文章</a>
+    <a href="#heroStage" class="dock-top-link"><span>↑</span>回到顶部</a>
+  </div>
+  <div class="dock-pill">
+    <span class="dock-dot" aria-hidden="true"></span>
+    <span class="dock-label" id="dockLabel">精选导读</span>
+    <button type="button" class="dock-btn" id="dockToggle" aria-expanded="false" aria-controls="dockPopover" aria-label="展开章节跳转菜单">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+    </button>
+  </div>
+</nav>

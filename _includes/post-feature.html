@@ -5,28 +5,54 @@
 {% unless last_ch == '。' or last_ch == '！' or last_ch == '？' or last_ch == '.' or last_ch == '!' or last_ch == '?' or last_ch == '…' %}
   {% assign body = body | append: '…' %}
 {% endunless %}
-<section class="keynote-track" id="keynoteTrack" data-nav-dark aria-label="主推文章剧场">
+<section class="keynote-track" id="keynoteTrack" data-nav-dark data-dock-chapter="精选导读" aria-label="主推文章剧场">
   <div class="keynote-sticky" id="keynoteSticky">
     <canvas class="keynote-canvas" id="keynoteCanvas" aria-hidden="true"></canvas>
 
     <div class="keynote-copy">
-      <p class="keynote-kicker" data-lit="0">
+      <p class="keynote-kicker lit-sweep" data-lit="0">
         {% if paginator.page == 1 %}最新发表{% endif %}
         {% if paginator.page == 1 and cat_label and cat_label != '' %} · {% endif %}
         {% if cat_label and cat_label != '' %}{{ cat_label }}{% endif %}
       </p>
-      <h2 class="keynote-title" data-lit="1">{{ include.post.title }}</h2>
-      <p class="keynote-sub" data-lit="2">{{ body | truncate: 96 }}</p>
+      <h2 class="keynote-title lit-sweep" data-lit="1">{{ include.post.title }}</h2>
+      <p class="keynote-sub lit-sweep" data-lit="2">{{ body | truncate: 96 }}</p>
       <div class="apple-cta-row keynote-cta" data-lit="3">
         <a class="pill-solid" href="{{ include.post.url | relative_url }}">阅读全文</a>
         <a class="pill-outline-dark" href="{{ '/categories.html' | relative_url }}">全部 {{ site.posts.size }} 篇</a>
       </div>
     </div>
 
-    <div class="keynote-media">
-      <div class="keynote-chip-stage" id="keynoteChip">
-        <img src="{{ '/assets/img/showcase/lead-silicon-dark.webp' | relative_url }}" alt="最新技术文章主视觉" loading="eager" decoding="async">
-        <span class="keynote-sheen" id="keynoteSheen" aria-hidden="true"></span>
+    <div class="keynote-stage">
+      <div class="keynote-media">
+        <div class="keynote-chip-stage" id="keynoteChip">
+          <img src="{{ '/assets/img/showcase/lead-silicon-dark.webp' | relative_url }}" alt="最新技术文章主视觉" loading="eager" decoding="async">
+          <span class="keynote-sheen" id="keynoteSheen" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="keynote-pins" aria-hidden="true">
+        <div class="k-pin k-pin-tl" data-pin="0" data-pin-at="0.22">
+          <div class="k-pin-body">
+            <strong>STM32 · 硬件底层</strong>
+            <span>ADC+DMA 双缓冲 · 低功耗休眠</span>
+          </div>
+          <span class="k-pin-line"><i></i></span>
+        </div>
+        <div class="k-pin k-pin-tr" data-pin="1" data-pin-at="0.50">
+          <span class="k-pin-line"><i></i></span>
+          <div class="k-pin-body">
+            <strong>FastAPI · 后端架构</strong>
+            <span>无状态 MCP · Spring 生产排障</span>
+          </div>
+        </div>
+        <div class="k-pin k-pin-bl" data-pin="2" data-pin-at="0.76">
+          <div class="k-pin-body">
+            <strong>GROMACS · 科学计算</strong>
+            <span>WSL2 自动化 · 超算集群调度</span>
+          </div>
+          <span class="k-pin-line"><i></i></span>
+        </div>
       </div>
     </div>
 
