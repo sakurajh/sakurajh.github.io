@@ -598,9 +598,9 @@ a:hover { text-decoration: underline; }
 }
 
 .fan-far-left {
-  left: calc(50% - 644px);
+  left: calc(50% - 650px);
   z-index: 2;
-  padding: 22px 36px 22px 18px;
+  padding: 22px 68px 22px 18px;
   transform: translateY(22px) rotateY(30deg) scale(0.84);
   background: linear-gradient(165deg, #16181f 0%, #090b10 100%);
   color: #f5f5f7;
@@ -619,14 +619,19 @@ a:hover { text-decoration: underline; }
 }
 
 .fan-far-right {
-  right: calc(50% - 644px);
+  right: calc(50% - 650px);
   z-index: 2;
   text-align: right;
-  padding: 22px 18px 22px 36px;
+  padding: 22px 18px 22px 68px;
   transform: translateY(22px) rotateY(-30deg) scale(0.84);
   background: linear-gradient(165deg, #151923 0%, #080a0f 100%);
   color: #f5f5f7;
   border-color: rgba(255, 255, 255, 0.1);
+}
+
+.fan-far-left strong,
+.fan-far-right strong {
+  font-size: 16px;
 }
 
 .fan-far-right p { color: #a1a1a6; }
