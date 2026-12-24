@@ -1,18 +1,26 @@
-<article class="post-card" data-reveal>
-  <a class="post-card-link" href="{{ include.post.url | relative_url }}" aria-label="{{ include.post.title }}">
-    <div class="post-card-top">
-      {% assign cat = include.post.categories | first %}
-      {% include cat-label.html cat=cat %}
-      <span class="chip">{{ cat_label }}</span>
+{% assign cat = include.post.categories | first %}
+{% include cat-label.html cat=cat %}
+{% assign body = include.post.description | default: include.post.content | strip_html | strip_newlines | replace: '#', '' | strip %}
+{% assign last_ch = body | slice: -1 %}
+{% unless last_ch == '。' or last_ch == '！' or last_ch == '？' or last_ch == '.' or last_ch == '!' or last_ch == '?' or last_ch == '…' %}
+  {% assign body = body | append: '…' %}
+{% endunless %}
+{% assign words = include.post.content | strip_html | size %}
+<article class="post-row">
+  <a class="post-row-link" href="{{ include.post.url | relative_url }}" aria-label="{{ include.post.title }}">
+    <div class="post-row-date">
       <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: '%Y-%m-%d' }}</time>
+      <span>{{ words | divided_by: 400 | plus: 1 }} 分钟</span>
     </div>
-    <h3>{{ include.post.title }}</h3>
-    {% assign body = include.post.description | default: include.post.content | strip_html | strip_newlines | replace: '#', '' | strip %}
-    <p class="post-card-excerpt">{{ body | truncate: 110 }}</p>
-    <div class="post-card-foot">
-      {% assign words = include.post.content | strip_html | size %}
-      <span>{{ words | divided_by: 400 | plus: 1 }} 分钟阅读</span>
-      <span class="arrow">→</span>
+    <div class="post-row-body">
+      <div class="post-row-head">
+        <span class="chip">{{ cat_label }}</span>
+        <h3>{{ include.post.title }}</h3>
+      </div>
+      <p class="post-row-excerpt">{{ body | truncate: 180 }}</p>
     </div>
+    <span class="post-row-chevron" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+    </span>
   </a>
 </article>

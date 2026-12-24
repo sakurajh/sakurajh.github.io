@@ -6,27 +6,26 @@ description: "我在 GitHub 上的开源项目与学习仓库，包括 GPU 切�
 ---
 <section class="wrap page-block">
   <header class="page-head">
-    <span class="kicker">PROJECTS</span>
-    <h1>我的项目</h1>
-    <p class="page-sub">开源作品与学习仓库 · 点击卡片可查看源码</p>
+    <h1>开源项目</h1>
+    <p class="page-sub">个人开源工具与学习仓库，点击任意卡片前往 GitHub 查看源码。</p>
   </header>
 
-  <div class="filter-bar" id="filterBar">
-    <button class="filter-btn is-active" data-filter="all">全部</button>
-    <button class="filter-btn" data-filter="desktop">桌面工具</button>
-    <button class="filter-btn" data-filter="web">Web</button>
-    <button class="filter-btn" data-filter="embedded">嵌入式</button>
-    <button class="filter-btn" data-filter="harmony">鸿蒙</button>
-    <button class="filter-btn" data-filter="learn">学习仓库</button>
+  <div class="filter-bar" id="filterBar" role="group" aria-label="按类别筛选项目">
+    <button class="filter-btn is-active" type="button" data-filter="all">全部</button>
+    <button class="filter-btn" type="button" data-filter="desktop">桌面工具</button>
+    <button class="filter-btn" type="button" data-filter="web">Web</button>
+    <button class="filter-btn" type="button" data-filter="embedded">嵌入式</button>
+    <button class="filter-btn" type="button" data-filter="harmony">鸿蒙</button>
+    <button class="filter-btn" type="button" data-filter="learn">学习仓库</button>
   </div>
 
   <div class="project-grid">
     {% for p in site.data.projects %}
-    <article class="project-card{% if p.featured %} is-featured{% endif %}" data-repo="{{ p.repo }}" data-tags="{{ p.group }}" data-reveal>
+    <article class="project-card{% if p.featured %} is-featured{% endif %}" data-repo="{{ p.repo }}" data-tags="{{ p.group }}">
       <div class="project-top">
         <span class="lang-dot" style="background: {{ p.color }}"></span>
         <span class="project-lang">{{ p.lang }}</span>
-        {% if p.featured %}<span class="chip chip-accent">精选</span>{% endif %}
+        {% if p.featured %}<span class="chip chip-signal">精选</span>{% endif %}
       </div>
 
       <h3>
@@ -41,20 +40,16 @@ description: "我在 GitHub 上的开源项目与学习仓库，包括 GPU 切�
 
       <div class="project-foot">
         <span class="stars" title="GitHub Star">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="m12 17.3-6.2 3.7 1.7-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.5 4.7 1.7 7.1z"/></svg>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="m12 17.3-6.2 3.7 1.7-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.5 4.7 1.7 7.1z"/></svg>
           <b data-stars>–</b>
         </span>
-        <a class="project-link" href="https://github.com/sakurajh/{{ p.repo }}" target="_blank" rel="noopener">
-          源码 <span class="arrow">→</span>
-        </a>
+        <a class="project-link" href="https://github.com/sakurajh/{{ p.repo }}" target="_blank" rel="noopener">查看源码</a>
       </div>
     </article>
     {% endfor %}
   </div>
 
   <p class="project-more">
-    <a class="btn-ghost" href="https://github.com/sakurajh?tab=repositories" target="_blank" rel="noopener">
-      在 GitHub 上查看全部 →
-    </a>
+    <a class="btn btn-secondary" href="https://github.com/sakurajh?tab=repositories" target="_blank" rel="noopener">在 GitHub 上查看全部仓库</a>
   </p>
 </section>

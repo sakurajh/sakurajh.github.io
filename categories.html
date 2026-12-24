@@ -6,12 +6,19 @@ description: "按技术方向浏览全部文章。分为 Java 与 Spring Boot、
 ---
 <section class="wrap page-block">
   <header class="page-head">
-    <span class="kicker">ARCHIVE</span>
-    <h1>全部文章</h1>
-    <p class="page-sub">共 {{ site.posts.size }} 篇 · 按分类整理</p>
+    <h1>文章分类</h1>
+    <p class="page-sub">共 {{ site.posts.size }} 篇文章，整理为 {{ site.categories.size }} 个技术主题。</p>
   </header>
 
   {% assign cats = site.categories | sort %}
+  <nav class="cat-jump" aria-label="快速跳转分类">
+    {% for cat in cats %}
+    {% assign cat_key = cat[0] %}
+    {% include cat-label.html cat=cat_key %}
+    <a class="tag-pill" href="#{{ cat[0] }}">{{ cat_label }}<em>{{ cat[1].size }}</em></a>
+    {% endfor %}
+  </nav>
+
   {% for cat in cats %}
   {% assign cat_key = cat[0] %}
   {% include cat-label.html cat=cat_key %}

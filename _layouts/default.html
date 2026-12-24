@@ -4,15 +4,11 @@
   {% include head.html %}
 </head>
 <body>
-  <div class="bg-deco" aria-hidden="true">
-    <div class="bg-tint"></div>
-    <div class="bg-grid"></div>
-    <canvas id="constellation"></canvas>
-  </div>
+  <a class="skip-link" href="#mainContent">跳到正文</a>
 
   {% include header.html %}
 
-  <main class="page-main">
+  <main class="page-main" id="mainContent">
     {{ content }}
   </main>
 

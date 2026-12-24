@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<div class="progress-bar" id="progressBar"></div>
+<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
 <article class="post-layout wrap">
   <div class="post-main">
@@ -9,10 +9,10 @@ layout: default
     {% include cat-label.html cat=cat0 %}
     <nav class="crumbs" aria-label="面包屑导航">
       <a href="{{ '/' | relative_url }}">首页</a>
-      <span class="sep">/</span>
+      <span class="sep" aria-hidden="true">/</span>
       <a href="{{ '/categories.html' | relative_url }}#{{ cat0 }}">{{ cat_label }}</a>
-      <span class="sep">/</span>
-      <span class="cur">{{ page.title | truncate: 26 }}</span>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="cur">{{ page.title | truncate: 28 }}</span>
     </nav>
 
     <header class="post-head">
@@ -20,15 +20,13 @@ layout: default
         {% assign cat = page.categories | first %}
         {% include cat-label.html cat=cat %}
         <a class="chip" href="{{ '/categories.html' | relative_url }}#{{ cat }}">{{ cat_label }}</a>
-        {% for tag in page.tags %}<span class="chip chip-ghost">{{ tag }}</span>{% endfor %}
+        {% for tag in page.tags %}<a class="chip chip-ghost" href="{{ '/tags.html' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}
       </div>
-      <h1 style="view-transition-name: post-title">{{ page.title }}</h1>
+      <h1>{{ page.title }}</h1>
       <div class="post-meta">
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y 年 %m 月 %d 日' }}</time>
-        <span class="dot"></span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time>
         {% assign words = page.content | strip_html | size %}
-        <span>约 {{ words | divided_by: 400 | plus: 1 }} 分钟</span>
-        <span class="dot"></span>
+        <span>约 {{ words | divided_by: 400 | plus: 1 }} 分钟阅读</span>
         <span>{{ words }} 字</span>
       </div>
     </header>
@@ -38,9 +36,9 @@ layout: default
     </div>
 
     <div class="share-bar">
-      <span class="share-label">分享这篇</span>
+      <span class="share-label">分享文章</span>
       <button class="share-btn" data-share="copy" type="button">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6 15V6a2 2 0 0 1 2-2h9"/></svg>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M6 15V6a2 2 0 0 1 2-2h9"/></svg>
         复制链接
       </button>
       <button class="share-btn" data-share="weibo" type="button">微博</button>
@@ -51,19 +49,19 @@ layout: default
     <nav class="post-nav" aria-label="上下篇">
       {% if page.previous %}
         <a class="post-nav-item" href="{{ page.previous.url | relative_url }}">
-          <span class="k">← 上一篇</span>
+          <span class="k">上一篇</span>
           <b>{{ page.previous.title }}</b>
         </a>
       {% endif %}
       {% if page.next %}
         <a class="post-nav-item right" href="{{ page.next.url | relative_url }}">
-          <span class="k">下一篇 →</span>
+          <span class="k">下一篇</span>
           <b>{{ page.next.title }}</b>
         </a>
       {% endif %}
     </nav>
 
-    <p class="post-back"><a href="{{ '/' | relative_url }}">← 返回首页</a></p>
+    <p class="post-back"><a href="{{ '/' | relative_url }}">返回首页</a></p>
 
     <div class="license">
       <span class="license-badge">CC BY-NC-SA 4.0</span>
@@ -109,30 +107,33 @@ layout: default
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   {% endif %}
 
-  <aside class="post-aside" aria-label="目录">
+  <aside class="post-aside" aria-label="文章目录与排版">
     <div class="toc" id="toc">
-      <div class="toc-title">目录</div>
+      <div class="toc-title">本页目录</div>
       <nav id="tocList"></nav>
     </div>
-    <div class="font-ctrl" aria-label="正文字号">
-      <span>字号</span>
-      <button type="button" data-font="-1">A−</button>
-      <button type="button" data-font="0">A</button>
-      <button type="button" data-font="1">A+</button>
+    <div class="font-ctrl" role="group" aria-label="正文字号">
+      <span class="font-ctrl-label">正文字号</span>
+      <div class="font-ctrl-group">
+        <button type="button" data-font="-1" aria-label="缩小字号">A−</button>
+        <button type="button" data-font="0" aria-label="默认字号">A</button>
+        <button type="button" data-font="1" aria-label="放大字号">A+</button>
+      </div>
     </div>
   </aside>
 </article>
 
 <!-- 移动端目录 -->
 <button class="toc-fab" id="tocFab" type="button" aria-label="打开目录">
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg>
+  <span>目录</span>
 </button>
 
 <div class="toc-drawer" id="tocDrawer" hidden>
-  <div class="toc-drawer-panel">
+  <div class="toc-drawer-panel" role="dialog" aria-modal="true" aria-label="文章目录">
     <div class="toc-drawer-head">
-      <b>目录</b>
-      <button type="button" id="tocClose" aria-label="关闭">✕</button>
+      <b>本页目录</b>
+      <button type="button" id="tocClose" aria-label="关闭目录">关闭</button>
     </div>
     <nav class="toc-drawer-nav" id="tocListMobile"></nav>
   </div>
@@ -141,14 +142,6 @@ layout: default
 <!-- 阅读位置恢复提示 -->
 <div class="resume-bar" id="resumeBar" hidden>
   <span id="resumeText">上次读到 0%</span>
-  <button type="button" class="resume-go" id="resumeGo">继续</button>
-  <button type="button" class="resume-close" id="resumeClose" aria-label="关闭">✕</button>
-</div>
-
-<div class="reading-ring" id="readingRing" aria-hidden="true">
-  <svg viewBox="0 0 46 46">
-    <circle class="bg" cx="23" cy="23" r="19"></circle>
-    <circle class="fg" cx="23" cy="23" r="19"></circle>
-  </svg>
-  <span>0%</span>
+  <button type="button" class="resume-go" id="resumeGo">回到上次位置</button>
+  <button type="button" class="resume-close" id="resumeClose" aria-label="关闭提示">✕</button>
 </div>
