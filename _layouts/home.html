@@ -1,161 +1,227 @@
 ---
 layout: default
 ---
-<section class="hero" id="heroStage">
-  <canvas class="hero-aurora" id="heroAurora" aria-hidden="true"></canvas>
-  <div class="hero-vignette" aria-hidden="true"></div>
+{% assign feat = paginator.posts | first %}
 
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <div class="hero-status">
-        <span class="status-led" aria-hidden="true"></span>
-        <span>正在做：科学计算流程自动化 / 超算工具</span>
-      </div>
-
-      <h1 class="hero-title">赵华的实战技术笔记</h1>
-      <p class="hero-tagline">STM32 嵌入式 · Java / Spring Boot · MySQL · FastAPI</p>
-      <p class="hero-lead">热爱折腾代码的开发者——把重复劳动变成一键脚本，把想法做成能跑起来的东西。每一篇都是可直接复现的问题排查链路与可运行代码。</p>
-
-      <div class="hero-actions">
-        <a class="btn btn-primary" data-magnetic href="{{ '/categories.html' | relative_url }}">翻翻文章</a>
-        <a class="btn btn-glass" data-magnetic href="{{ '/projects.html' | relative_url }}">看我的项目</a>
-        <a class="btn btn-quiet" href="{{ '/archive.html' | relative_url }}">时间线归档</a>
-      </div>
-
-      <dl class="hero-metrics" aria-label="站点数据">
-        <div class="metric-item">
-          <dd><span class="metric-num" data-count="{{ site.posts.size }}">{{ site.posts.size }}</span><span class="metric-unit">+</span></dd>
-          <dt>实战技术长文</dt>
-        </div>
-        <div class="metric-item">
-          <dd><span class="metric-num" data-count="{{ site.categories.size }}">{{ site.categories.size }}</span></dd>
-          <dt>核心技术领域</dt>
-        </div>
-        <div class="metric-item">
-          <dd><span class="metric-num">{{ site.since }}–{{ site.time | date: '%Y' }}</span></dd>
-          <dt>持续记录与打磨</dt>
-        </div>
-      </dl>
+<!-- Band 1: 100vw 明亮 Apple / Huawei 影棚首屏 + Xiaomi HyperOS 3D 展开陈列台 -->
+<section class="studio-hero" id="heroStage">
+  <div class="studio-hero-copy">
+    <h1 class="studio-hero-title">赵华的实战技术笔记</h1>
+    <p class="studio-hero-sub">STM32 嵌入式、后端架构与科学计算的工程实录。</p>
+    <div class="apple-cta-row">
+      <a class="pill-solid" href="#latest">开始阅读</a>
+      <a class="pill-outline" href="{{ '/projects.html' | relative_url }}">开源项目</a>
     </div>
+  </div>
 
-    <aside class="bench-card" id="heroWorkbench" data-spotlight aria-label="作者工作台名片">
-      <div class="bench-chrome">
-        <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="chrome-label">WORKBENCH // SAKURA.WORK.GD</span>
-        <span class="chrome-live"><i aria-hidden="true"></i>LIVE</span>
-      </div>
+  <div class="studio-stage-wrap" id="heroFanStage" aria-label="精选领域与最新笔记预览">
+    <div class="stage-fan">
+      <a class="fan-card fan-far-left" href="{{ '/categories.html' | relative_url }}#硬件设计">
+        <span class="fan-kicker">硬件设计</span>
+        <strong>STM32 / GD32</strong>
+        <p>ADC+DMA 双缓冲、输入捕获与低功耗休眠预算</p>
+      </a>
 
-      <div class="bench-head">
-        <div class="avatar-bezel">
-          <img class="bench-avatar" src="{{ site.avatar | relative_url }}" alt="{{ site.author }}" width="72" height="72">
+      <a class="fan-card fan-mid-left" href="{{ '/categories.html' | relative_url }}#踩坑修复">
+        <span class="fan-kicker">踩坑修复</span>
+        <strong>Java &amp; Spring</strong>
+        <p>CVE 复现、路径规范化与生产故障定位链路</p>
+      </a>
+
+      <div class="stage-macbook">
+        <div class="macbook-lid">
+          <div class="macbook-notch" aria-hidden="true"></div>
+          <div class="macbook-screen">
+            <div class="screen-top">
+              <span class="screen-tag">{{ site.posts.size }} 篇实战存档</span>
+              <span class="screen-date">2017 — {{ site.time | date: '%Y' }}</span>
+            </div>
+            {% if feat %}
+            <a class="screen-feature" href="{{ feat.url | relative_url }}">
+              <span class="screen-eyebrow">最新工程笔记</span>
+              <h2>{{ feat.title }}</h2>
+            </a>
+            {% endif %}
+            <div class="screen-code" aria-hidden="true">
+              <div class="sc-line"><span>01</span><code># FastAPI Stateless MCP · Skills Endpoint</code></div>
+              <div class="sc-line"><span>02</span><code>@app.post("/mcp")</code></div>
+              <div class="sc-line"><span>03</span><code>async def dispatch(req: JsonRpcRequest):</code></div>
+              <div class="sc-line"><span>04</span><code>    return await skill_router.resolve(req)</code></div>
+            </div>
+            <div class="screen-foot">
+              <span>STM32</span>
+              <span>Java</span>
+              <span>MySQL</span>
+              <span>FastAPI</span>
+              <span>GROMACS</span>
+            </div>
+          </div>
         </div>
-        <div class="bench-identity">
-          <div class="bench-name">{{ site.author }} <span>/ {{ site.nickname }}</span></div>
-          <p class="bench-role">嵌入式 / Web 后端 / 科学计算</p>
+        <div class="macbook-base" aria-hidden="true">
+          <div class="macbook-lip"></div>
         </div>
+        <div class="macbook-shadow" aria-hidden="true"></div>
       </div>
 
-      <div class="bench-scope" aria-hidden="true">
-        <svg viewBox="0 0 360 72" fill="none" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="scopeWaveA" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#2997FF" stop-opacity="0.25"/>
-              <stop offset="50%" stop-color="#38BDF8" stop-opacity="1"/>
-              <stop offset="100%" stop-color="#34D399" stop-opacity="0.85"/>
-            </linearGradient>
-            <linearGradient id="scopeFillA" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
-              <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <g stroke="currentColor" stroke-opacity="0.08" stroke-width="1">
-            <path d="M0 18h360M0 36h360M0 54h360"/>
-            <path d="M60 0v72M120 0v72M180 0v72M240 0v72M300 0v72"/>
-          </g>
-          <path d="M0 44 C 20 44, 28 16, 48 16 C 68 16, 76 56, 96 56 C 116 56, 124 20, 146 20 C 168 20, 176 52, 198 52 C 220 52, 228 18, 252 18 C 276 18, 284 54, 306 54 C 326 54, 338 28, 360 32 L 360 72 L 0 72 Z" fill="url(#scopeFillA)"/>
-          <path class="scope-line-a" d="M0 44 C 20 44, 28 16, 48 16 C 68 16, 76 56, 96 56 C 116 56, 124 20, 146 20 C 168 20, 176 52, 198 52 C 220 52, 228 18, 252 18 C 276 18, 284 54, 306 54 C 326 54, 338 28, 360 32" stroke="url(#scopeWaveA)" stroke-width="2" stroke-linecap="round"/>
-          <path class="scope-line-b" d="M0 50 C 36 50, 56 32, 94 36 C 132 40, 158 54, 196 38 C 234 22, 268 48, 308 40 C 332 36, 346 32, 360 34" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.35" stroke-dasharray="4 4"/>
-        </svg>
-        <span class="scope-caption">CH1: STM32 DMA 2kHz · CH2: FASTAPI MCP</span>
-      </div>
+      <a class="fan-card fan-mid-right" href="{{ '/categories.html' | relative_url }}#软件实战">
+        <span class="fan-kicker">软件实战</span>
+        <strong>FastAPI &amp; MCP</strong>
+        <p>无状态协议实现、Python 3.15 惰性导入与工具链</p>
+      </a>
 
-      <div class="bench-topics" aria-label="技术分类直达">
-        <a href="{{ '/categories.html' | relative_url }}#软件实战">软件实战</a>
-        <a href="{{ '/categories.html' | relative_url }}#硬件设计">硬件设计</a>
-        <a href="{{ '/categories.html' | relative_url }}#踩坑修复">踩坑修复</a>
-        <a href="{{ '/categories.html' | relative_url }}#学习笔记">学习笔记</a>
-      </div>
-
-      <div class="bench-socials">
-        <a class="social-link" href="{{ site.social.github }}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          <span>GitHub</span>
-        </a>
-        <a class="social-link" href="{{ site.social.csdn }}" target="_blank" rel="noopener" aria-label="CSDN" title="CSDN">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h9M4 12h13M4 18h7"/></svg>
-          <span>CSDN</span>
-        </a>
-        <button class="social-link" type="button" data-copy="{{ site.social.email_raw | default: '1853525104@qq.com' }}" aria-label="复制邮箱" title="点击复制邮箱">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-          <span>邮箱</span>
-        </button>
-        <a class="social-link" href="{{ '/subscribe.html' | relative_url }}" aria-label="RSS 订阅" title="RSS 订阅">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg>
-          <span>RSS</span>
-        </a>
-      </div>
-    </aside>
+      <a class="fan-card fan-far-right" href="{{ '/projects.html' | relative_url }}">
+        <span class="fan-kicker">科学计算</span>
+        <strong>超算与自动化</strong>
+        <p>GROMACS 分子动力学与西电超算作业提交流程</p>
+      </a>
+    </div>
   </div>
 </section>
 
-<section class="wrap section reveal-up">
-  <div class="section-head">
-    <div>
-      <h2>最新文章</h2>
-      <p class="section-desc">聚焦工程排查现场、协议拆解与软硬件实战验证</p>
-    </div>
-    <a class="section-more" href="{{ '/categories.html' | relative_url }}">按分类查看全部</a>
-  </div>
+<!-- Band 2: 100vw 纯黑 #000000 Keynote 主推文章舞台（12px 留白分割） -->
+{% if feat %}
+  {% include post-feature.html post=feat %}
+{% endif %}
 
-  {% assign feat = paginator.posts | first %}
-  {% if feat %}{% include post-feature.html post=feat %}{% endif %}
-
-  <div class="post-feed">
-    {% for post in paginator.posts offset:1 %}
-      {% include post-card.html post=post %}
-    {% endfor %}
-  </div>
-
-  {% include pager.html %}
-</section>
-
-<section class="wrap section section-projects reveal-up">
-  <div class="section-head">
-    <div>
-      <h2>精选开源项目</h2>
-      <p class="section-desc">从超算调度、分子动力学工作流到全栈应用与摄影志</p>
-    </div>
-    <a class="section-more" href="{{ '/projects.html' | relative_url }}">查看全部 {{ site.data.projects.size }} 个项目</a>
-  </div>
-  <div class="projects-bento">
+<!-- Band 3A: 100vw Apple 经典 2-Up 50/50 满幅开源项目双拼矩阵（12px 白色间隙） -->
+<section class="promo-grid-band" aria-label="精选开源项目展示">
+  <div class="promo-grid">
     {% for p in site.data.projects %}
       {% if p.featured %}
-      <article class="bento-card" data-spotlight>
-        {% include project-art.html repo=p.repo %}
-        <div class="bento-body">
-          <div class="strip-top">
-            <span class="lang-dot" style="background: {{ p.color }}"></span>
-            <span>{{ p.lang }}</span>
-            <span class="bento-tags-inline">
-              {% for t in p.tags limit:2 %}<em>{{ t }}</em>{% endfor %}
-            </span>
+        {% assign tile_theme = 'tile-dark' %}
+        {% assign tile_img = '/assets/img/showcase/proj-hpc-dark.webp' %}
+        {% assign tile_short = '西电超算图形化 JSUB 作业提交，一键生成集群脚本。' %}
+        {% if p.repo == 'md-workflow-manager' %}
+          {% assign tile_theme = 'tile-light' %}
+          {% assign tile_img = '/assets/img/showcase/proj-md-light.webp' %}
+          {% assign tile_short = '分子动力学全流程自动化，Windows 界面驱动 WSL2 算力。' %}
+        {% elsif p.repo == 'python-emotion-system' %}
+          {% assign tile_theme = 'tile-sky' %}
+          {% assign tile_img = '/assets/img/showcase/proj-ai-light.webp' %}
+          {% assign tile_short = 'FastAPI 实时情绪识别、OCR 组卷与 AI 学情画像。' %}
+        {% elsif p.repo == 'travel-journal' %}
+          {% assign tile_theme = 'tile-dark' %}
+          {% assign tile_img = '/assets/img/showcase/proj-camera-dark.webp' %}
+          {% assign tile_short = '复古胶片感旅行摄影日志，Supabase 驱动极速呈现。' %}
+        {% endif %}
+        <article class="promo-tile {{ tile_theme }}">
+          <div class="promo-tile-copy">
+            <h3>{{ p.name }}</h3>
+            <p>{{ tile_short }}</p>
+            <div class="apple-cta-row">
+              <a class="pill-solid pill-sm" href="https://github.com/sakurajh/{{ p.repo }}" target="_blank" rel="noopener">查看源码</a>
+              <a class="pill-outline pill-sm" href="{{ '/projects.html' | relative_url }}">全部项目</a>
+            </div>
           </div>
-          <h3><a href="https://github.com/sakurajh/{{ p.repo }}" target="_blank" rel="noopener">{{ p.name }}</a></h3>
-          <p>{{ p.desc }}</p>
-          <a class="strip-link" href="https://github.com/sakurajh/{{ p.repo }}" target="_blank" rel="noopener">查看 GitHub 源码</a>
-        </div>
-      </article>
+          <div class="promo-tile-media">
+            <img src="{{ tile_img | relative_url }}" alt="{{ p.name }}" loading="lazy" decoding="async">
+          </div>
+        </article>
       {% endif %}
     {% endfor %}
+  </div>
+</section>
+
+<!-- Band 3B: 100vw Apple 发布会「先刷重点」横向 Snap 轮播 + 底部胶囊控制器 -->
+<section class="highlights-band" id="highlights" aria-label="技术专栏先刷重点">
+  <div class="highlights-header">
+    <h2>先刷重点</h2>
+    <a class="apple-link" href="{{ '/categories.html' | relative_url }}">查看全部 {{ site.categories.size }} 个分类 ❯</a>
+  </div>
+
+  <div class="hl-viewport">
+    <div class="hl-track" id="hlTrack">
+      <article class="hl-slide hl-light">
+        <div class="hl-copy">
+          <span class="hl-tag">STM32 &amp; 硬件设计</span>
+          <h3>从寄存器时序到电池休眠预算，每一步都在示波器上验证。</h3>
+          <a class="apple-link" href="{{ '/categories.html' | relative_url }}#硬件设计">进入硬件专栏 ❯</a>
+        </div>
+        <div class="hl-visual">
+          <img src="{{ '/assets/img/showcase/proj-ai-light.webp' | relative_url }}" alt="嵌入式硬件与视觉采集模块" loading="lazy" decoding="async">
+        </div>
+      </article>
+
+      <article class="hl-slide hl-dark">
+        <div class="hl-copy">
+          <span class="hl-tag">Java / Spring Boot 排查</span>
+          <h3>CVE 授权绕过、JVM 紧凑对象头与真实生产现场复盘。</h3>
+          <a class="apple-link" href="{{ '/categories.html' | relative_url }}#踩坑修复">进入踩坑实录 ❯</a>
+        </div>
+        <div class="hl-visual">
+          <img src="{{ '/assets/img/showcase/lead-silicon-dark.webp' | relative_url }}" alt="核心计算架构与底层优化" loading="lazy" decoding="async">
+        </div>
+      </article>
+
+      <article class="hl-slide hl-light">
+        <div class="hl-copy">
+          <span class="hl-tag">MySQL &amp; 科学计算</span>
+          <h3>索引回表、最左前缀与 GROMACS 分子动力学工作流拆解。</h3>
+          <a class="apple-link" href="{{ '/categories.html' | relative_url }}#软件实战">进入软件实战 ❯</a>
+        </div>
+        <div class="hl-visual">
+          <img src="{{ '/assets/img/showcase/proj-md-light.webp' | relative_url }}" alt="分子动力学与数据结构晶格" loading="lazy" decoding="async">
+        </div>
+      </article>
+
+      <article class="hl-slide hl-dark">
+        <div class="hl-copy">
+          <span class="hl-tag">FastAPI · MCP · 超算工具</span>
+          <h3>百行手写无状态 MCP Server，把重复工程变成一键工具。</h3>
+          <a class="apple-link" href="{{ '/projects.html' | relative_url }}">探索开源工具 ❯</a>
+        </div>
+        <div class="hl-visual">
+          <img src="{{ '/assets/img/showcase/proj-hpc-dark.webp' | relative_url }}" alt="超算 GPU 集群与自动化工具" loading="lazy" decoding="async">
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="hl-controls" aria-label="轮播控制">
+    <div class="hl-dots" id="hlDots" role="tablist" aria-label="切换重点卡片">
+      <button type="button" class="hl-dot is-active" data-slide="0" role="tab" aria-selected="true" aria-label="第 1 项：STM32 与硬件设计"></button>
+      <button type="button" class="hl-dot" data-slide="1" role="tab" aria-selected="false" aria-label="第 2 项：Java 与 Spring Boot 排查"></button>
+      <button type="button" class="hl-dot" data-slide="2" role="tab" aria-selected="false" aria-label="第 3 项：MySQL 与科学计算"></button>
+      <button type="button" class="hl-dot" data-slide="3" role="tab" aria-selected="false" aria-label="第 4 项：FastAPI 与超算工具"></button>
+    </div>
+    <button type="button" class="hl-play" id="hlPlay" aria-label="暂停自动轮播" aria-pressed="false">
+      <svg class="hl-icon-pause" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
+      <svg class="hl-icon-play" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M4.5 2.7a.8.8 0 0 1 1.2-.68l8.1 5.3a.8.8 0 0 1 0 1.36l-8.1 5.3a.8.8 0 0 1-1.2-.68V2.7Z"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- Band 4: #FFFFFF Apple Newsroom 极简文章目录 + 极简作者条 -->
+<section class="newsroom-band" id="latest">
+  <div class="newsroom-wrap">
+    <div class="newsroom-head">
+      <h2>近期文章</h2>
+      <a class="apple-link" href="{{ '/archive.html' | relative_url }}">按时间线浏览全部 {{ site.posts.size }} 篇 ❯</a>
+    </div>
+
+    <div class="post-feed">
+      {% for post in paginator.posts offset:1 %}
+        {% include post-card.html post=post %}
+      {% endfor %}
+    </div>
+
+    {% include pager.html %}
+
+    <aside class="author-strip" aria-label="关于作者">
+      <img class="author-strip-avatar" src="{{ site.avatar | relative_url }}" alt="{{ site.author }}" width="64" height="64">
+      <div class="author-strip-info">
+        <div class="author-strip-title">
+          <strong>{{ site.author }}</strong>
+          <span>{{ site.nickname }}</span>
+        </div>
+        <p>{{ site.posts.size }} 篇文章 · {{ site.categories.size }} 个技术方向 · 自 {{ site.since }} 年持续记录 · 正在做：科学计算流程自动化 / 超算工具</p>
+      </div>
+      <div class="author-strip-links">
+        <a href="{{ site.social.github }}" target="_blank" rel="noopener">GitHub</a>
+        <a href="{{ site.social.csdn }}" target="_blank" rel="noopener">CSDN</a>
+        <button type="button" data-copy="{{ site.social.email_raw | default: '1853525104@qq.com' }}">复制邮箱</button>
+        <a href="{{ '/subscribe.html' | relative_url }}">RSS</a>
+      </div>
+    </aside>
   </div>
 </section>

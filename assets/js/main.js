@@ -20,7 +20,7 @@
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       var apply = function () {
         root.setAttribute('data-theme', next);
-        try { localStorage.setItem('theme', next); } catch (e) {}
+        try { localStorage.setItem('sakura-theme-v3', next); } catch (e) {}
       };
       if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply);
       else apply();

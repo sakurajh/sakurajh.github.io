@@ -1,19 +1,22 @@
 <footer class="site-footer">
-  <div class="wrap footer-inner">
-    <div class="footer-brand">
-      <div class="footer-name">{{ site.author }} <span>/ {{ site.nickname }}</span></div>
-      <p class="footer-muted">{{ site.bio }}</p>
+  <div class="footer-wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-name">{{ site.author }}</span>
+        <p class="footer-muted">{{ site.bio }}</p>
+      </div>
+      <div class="footer-links">
+        <a href="{{ site.social.github }}" target="_blank" rel="noopener">GitHub</a>
+        <a href="{{ site.social.csdn }}" target="_blank" rel="noopener">CSDN</a>
+        <a href="{{ site.social.email }}">邮箱</a>
+        <a href="{{ '/subscribe.html' | relative_url }}">RSS 订阅</a>
+        <a href="{{ '/archive.html' | relative_url }}">归档</a>
+      </div>
     </div>
-    <div class="footer-links">
-      <a href="{{ site.social.github }}" target="_blank" rel="noopener">GitHub</a>
-      <a href="{{ site.social.csdn }}" target="_blank" rel="noopener">CSDN</a>
-      <a href="{{ site.social.email }}">邮箱</a>
-      <a href="{{ '/subscribe.html' | relative_url }}">RSS 订阅</a>
+    <div class="footer-bottom">
+      <span>Copyright © {{ site.since }}–{{ site.time | date: '%Y' }} {{ site.author }}. 保留所有权利。</span>
+      <span>sakura.work.gd · Jekyll on GitHub Pages</span>
     </div>
-  </div>
-  <div class="wrap footer-bottom">
-    <span>© {{ site.since }}–{{ site.time | date: '%Y' }} {{ site.author }}</span>
-    <span>sakura.work.gd / Powered by Jekyll on GitHub Pages</span>
   </div>
 </footer>
 
@@ -21,7 +24,7 @@
 <div class="search-modal" id="searchModal" hidden>
   <div class="search-panel" role="dialog" aria-modal="true" aria-label="站内搜索">
     <div class="search-field">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.8"/><path d="m19.5 19.5-3.4-3.4"/></svg>
       <input id="searchInput" type="search" placeholder="搜索文章标题或正文关键词…" autocomplete="off" spellcheck="false">
       <kbd>ESC</kbd>
     </div>
@@ -43,7 +46,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <button class="to-top" id="toTop" type="button" aria-label="回到顶部" hidden>
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
 <div class="lightbox" id="lightbox" hidden><img alt=""></div>

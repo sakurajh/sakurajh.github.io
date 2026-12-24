@@ -5,20 +5,21 @@
 {% unless last_ch == '。' or last_ch == '！' or last_ch == '？' or last_ch == '.' or last_ch == '!' or last_ch == '?' or last_ch == '…' %}
   {% assign body = body | append: '…' %}
 {% endunless %}
-<article class="post-feature" data-spotlight>
-  <a class="post-feature-link" href="{{ include.post.url | relative_url }}">
-    <div class="post-feature-body">
-      <div class="post-feature-tags">
-        {% if paginator.page == 1 %}<span class="chip chip-signal">最新发表</span>{% endif %}
-        {% if cat_label and cat_label != '' %}<span class="chip">{{ cat_label }}</span>{% endif %}
-      </div>
-      <h3>{{ include.post.title }}</h3>
-      <p class="post-feature-excerpt">{{ body | truncate: 220 }}</p>
+<section class="keynote-band" aria-label="主推文章">
+  <div class="keynote-copy">
+    <p class="keynote-kicker">
+      {% if paginator.page == 1 %}最新发表{% endif %}
+      {% if paginator.page == 1 and cat_label and cat_label != '' %} · {% endif %}
+      {% if cat_label and cat_label != '' %}{{ cat_label }}{% endif %}
+    </p>
+    <h2 class="keynote-title">{{ include.post.title }}</h2>
+    <p class="keynote-sub">{{ body | truncate: 96 }}</p>
+    <div class="apple-cta-row">
+      <a class="pill-solid" href="{{ include.post.url | relative_url }}">阅读全文</a>
+      <a class="pill-outline-dark" href="{{ '/categories.html' | relative_url }}">全部 {{ site.posts.size }} 篇</a>
     </div>
-    <div class="post-feature-aside">
-      <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: '%Y-%m-%d' }}</time>
-      <span class="post-feature-read">约 {{ include.post.content | strip_html | size | divided_by: 400 | plus: 1 }} 分钟阅读</span>
-      <span class="post-feature-cta">阅读全文</span>
-    </div>
-  </a>
-</article>
+  </div>
+  <div class="keynote-media">
+    <img src="{{ '/assets/img/showcase/lead-silicon-dark.webp' | relative_url }}" alt="最新技术文章主视觉" loading="eager" decoding="async">
+  </div>
+</section>

@@ -7,7 +7,7 @@ description: "我在 GitHub 上的开源项目与学习仓库，包括 GPU 切�
 <section class="wrap page-block">
   <header class="page-head">
     <h1>开源项目</h1>
-    <p class="page-sub">个人开源工具与学习仓库，点击任意卡片前往 GitHub 查看源码。</p>
+    <p class="page-sub">个人开源工具与学习仓库，点击任意项目前往 GitHub 查看源码。</p>
   </header>
 
   <div class="filter-bar" id="filterBar" role="group" aria-label="按类别筛选项目">
@@ -21,8 +21,27 @@ description: "我在 GitHub 上的开源项目与学习仓库，包括 GPU 切�
 
   <div class="project-grid">
     {% for p in site.data.projects %}
-    <article class="project-card{% if p.featured %} is-featured{% endif %}" data-repo="{{ p.repo }}" data-tags="{{ p.group }}" data-spotlight>
-      {% if p.featured %}{% include project-art.html repo=p.repo %}{% endif %}
+      {% assign p_img = '' %}
+      {% assign p_stage = '' %}
+      {% if p.repo == 'gpu-switch-helper' %}
+        {% assign p_img = '/assets/img/showcase/proj-hpc-dark.webp' %}
+        {% assign p_stage = 'stage-dark' %}
+      {% elsif p.repo == 'md-workflow-manager' %}
+        {% assign p_img = '/assets/img/showcase/proj-md-light.webp' %}
+        {% assign p_stage = 'stage-light' %}
+      {% elsif p.repo == 'python-emotion-system' %}
+        {% assign p_img = '/assets/img/showcase/proj-ai-light.webp' %}
+        {% assign p_stage = 'stage-sky' %}
+      {% elsif p.repo == 'travel-journal' %}
+        {% assign p_img = '/assets/img/showcase/proj-camera-dark.webp' %}
+        {% assign p_stage = 'stage-dark' %}
+      {% endif %}
+    <article class="project-card{% if p.featured %} is-featured{% endif %}" data-repo="{{ p.repo }}" data-tags="{{ p.group }}">
+      {% if p_img != '' %}
+      <div class="project-media {{ p_stage }}">
+        <img src="{{ p_img | relative_url }}" alt="{{ p.name }}" loading="lazy" decoding="async">
+      </div>
+      {% endif %}
       <div class="project-card-inner">
         <div class="project-top">
           <span class="lang-dot" style="background: {{ p.color }}"></span>
@@ -45,7 +64,7 @@ description: "我在 GitHub 上的开源项目与学习仓库，包括 GPU 切�
             <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="m12 17.3-6.2 3.7 1.7-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.5 4.7 1.7 7.1z"/></svg>
             <b data-stars>–</b>
           </span>
-          <a class="project-link" href="https://github.com/sakurajh/{{ p.repo }}" target="_blank" rel="noopener">查看源码</a>
+          <a class="project-link" href="https://github.com/sakurajh/{{ p.repo }}" target="_blank" rel="noopener">查看源码 ❯</a>
         </div>
       </div>
     </article>
@@ -53,6 +72,6 @@ description: "我在 GitHub 上的开源项目与学习仓库，包括 GPU 切�
   </div>
 
   <p class="project-more">
-    <a class="btn btn-glass" href="https://github.com/sakurajh?tab=repositories" target="_blank" rel="noopener">在 GitHub 上查看全部仓库</a>
+    <a class="pill-outline" href="https://github.com/sakurajh?tab=repositories" target="_blank" rel="noopener">在 GitHub 上查看全部仓库</a>
   </p>
 </section>
