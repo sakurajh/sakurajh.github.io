@@ -4,44 +4,50 @@ title: 订阅
 seo_title: "订阅博客 · RSS 与更新通知 — 赵华的个人博客"
 description: "用 RSS 订阅赵华的博客，新文章会直接出现在你的阅读器里，不用注册、没有算法推荐、不会被平台限流。也提供邮件订阅方式，适合只想安静读技术长文、不想被信息流打扰的读者。"
 ---
-<section class="wrap page-block">
-  <header class="page-head">
-    <h1>订阅更新</h1>
-    <p class="page-sub">不用注册、没有算法推荐——新文章会直接送到你的阅读器里。</p>
-  </header>
-
-  <div class="sub-card">
-    <div class="sub-badge" aria-hidden="true">RSS</div>
-    <div class="sub-body">
-      <h2>RSS / Atom 订阅源</h2>
-      <p>复制下面的地址，粘贴到任意 RSS 阅读器（Feedly、Inoreader、NetNewsWire、Follow 等）即可订阅本站全部更新。</p>
-      <div class="sub-url">
-        <code>{{ '/rss.xml' | absolute_url }}</code>
-        <button type="button" class="share-btn" data-copy="{{ '/rss.xml' | absolute_url }}">复制地址</button>
+<div class="inner-stage">
+  <section class="wrap page-block">
+    <header class="page-head page-hero hero-enter" style="--d:0ms" data-glass-sheen>
+      <div class="page-hero-kicker">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>RSS / Atom · 无算法直达</span>
       </div>
-      <div class="sub-readers">
-        <a class="btn btn-secondary" href="https://feedly.com/i/subscription/feed/{{ '/rss.xml' | absolute_url | uri_escape }}" target="_blank" rel="noopener">用 Feedly 订阅</a>
-        <a class="btn btn-secondary" href="https://www.inoreader.com/?add_feed={{ '/rss.xml' | absolute_url | uri_escape }}" target="_blank" rel="noopener">用 Inoreader 订阅</a>
-        <a class="btn btn-quiet" href="{{ '/rss.xml' | relative_url }}" target="_blank" rel="noopener">查看原始 XML</a>
+      <h1>订阅更新</h1>
+      <p class="page-sub">不用注册、没有算法推荐——新文章会直接送到你的阅读器里。</p>
+    </header>
+
+    <div class="sub-card motion-reveal" data-glass-sheen>
+      <div class="sub-badge" aria-hidden="true">RSS</div>
+      <div class="sub-body">
+        <h2>RSS / Atom 订阅源</h2>
+        <p>复制下面的地址，粘贴到任意 RSS 阅读器（Feedly、Inoreader、NetNewsWire、Follow 等）即可订阅本站全部更新。</p>
+        <div class="sub-url">
+          <code>{{ '/rss.xml' | absolute_url }}</code>
+          <button type="button" class="share-btn" data-copy="{{ '/rss.xml' | absolute_url }}">复制地址</button>
+        </div>
+        <div class="sub-readers">
+          <a class="btn btn-secondary" href="https://feedly.com/i/subscription/feed/{{ '/rss.xml' | absolute_url | uri_escape }}" target="_blank" rel="noopener">用 Feedly 订阅</a>
+          <a class="btn btn-secondary" href="https://www.inoreader.com/?add_feed={{ '/rss.xml' | absolute_url | uri_escape }}" target="_blank" rel="noopener">用 Inoreader 订阅</a>
+          <a class="btn btn-quiet" href="{{ '/rss.xml' | relative_url }}" target="_blank" rel="noopener">查看原始 XML</a>
+        </div>
       </div>
     </div>
-  </div>
 
-  <section class="sub-help">
-    <h2>三步开始订阅</h2>
-    <ol class="sub-steps">
-      <li><b>安装阅读器</b>：手机可用 Feedly / Inoreader，桌面端可用 NetNewsWire（macOS）或 Fluent Reader（Windows）。</li>
-      <li><b>添加订阅源</b>：点击上方的「复制地址」，在阅读器里选择「添加订阅源」并粘贴。</li>
-      <li><b>安静等更新</b>：之后发布新文章时会自动同步到阅读器，无需手动刷新网页。</li>
-    </ol>
+    <section class="sub-help motion-reveal" data-glass-sheen>
+      <h2>三步开始订阅</h2>
+      <ol class="sub-steps">
+        <li><b>安装阅读器</b>：手机可用 Feedly / Inoreader，桌面端可用 NetNewsWire（macOS）或 Fluent Reader（Windows）。</li>
+        <li><b>添加订阅源</b>：点击上方的「复制地址」，在阅读器里选择「添加订阅源」并粘贴。</li>
+        <li><b>安静等更新</b>：之后发布新文章时会自动同步到阅读器，无需手动刷新网页。</li>
+      </ol>
 
-    <div class="sub-note">
-      <b>为什么推荐 RSS？</b>
-      <span>不依赖平台推荐算法，不会被限流，也不追踪阅读习惯——你订阅的是内容本身。</span>
-    </div>
+      <div class="sub-note">
+        <b>为什么推荐 RSS？</b>
+        <span>不依赖平台推荐算法，不会被限流，也不追踪阅读习惯——你订阅的是内容本身。</span>
+      </div>
 
-    <p class="sub-foot">
-      也可以直接从 <a href="{{ '/archive.html' | relative_url }}">时间线归档</a> 或 <a href="{{ '/categories.html' | relative_url }}">分类目录</a> 开始浏览。
-    </p>
+      <p class="sub-foot">
+        也可以直接从 <a href="{{ '/archive.html' | relative_url }}">时间线归档</a> 或 <a href="{{ '/categories.html' | relative_url }}">分类目录</a> 开始浏览。
+      </p>
+    </section>
   </section>
-</section>
+</div>

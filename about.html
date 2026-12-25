@@ -4,54 +4,63 @@ title: 关于
 seo_title: "关于我 · 赵华（小赵）— 嵌入式与 Web 开发者"
 description: "赵华（小赵），热爱折腾代码的开发者。日常在做科学计算流程自动化、超算集群作业提交工具和 Web 全栈小项目，技术栈横跨 C、Java、Python、C#、STM32 与前端，这里写着我和这个博客的来龙去脉。"
 ---
-<section class="wrap page-block">
-  <div class="about-hero">
-    <img class="about-avatar" src="{{ site.avatar | relative_url }}" alt="{{ site.author }}" width="96" height="96">
-    <div>
-      <h1>{{ site.author }}<span class="about-nick">/ {{ site.nickname }}</span></h1>
-      <p class="about-bio">{{ site.bio }}</p>
-      <p class="about-links">
-        <a href="{{ site.social.github }}" target="_blank" rel="noopener">GitHub</a>
-        <a href="{{ site.social.csdn }}" target="_blank" rel="noopener">CSDN</a>
-        <a href="{{ site.social.email }}">发送邮件</a>
-        <a href="{{ '/subscribe.html' | relative_url }}">RSS 订阅</a>
-      </p>
-    </div>
-  </div>
-
-  <div class="about-grid">
-    <div class="about-card">
-      <h3>现在在做</h3>
-      <ul>
-        <li>科学计算流程自动化（GROMACS 分子动力学）</li>
-        <li>超算集群作业提交工具</li>
-        <li>Web 全栈小项目</li>
-      </ul>
-    </div>
-    <div class="about-card">
-      <h3>正在学习</h3>
-      <ul>
-        <li>HarmonyOS 应用开发（ArkTS）</li>
-        <li>FastAPI 与 OpenCV 机器视觉</li>
-        <li>C# 与 .NET 桌面开发</li>
-      </ul>
-    </div>
-    <div class="about-card">
-      <h3>常用技术栈</h3>
-      <div class="skill-tags">
-        <span>Python</span><span>C</span><span>C#</span><span>Java</span>
-        <span>JavaScript</span><span>TypeScript</span><span>ArkTS</span>
-        <span>MySQL</span><span>HTML / CSS</span><span>Keil</span><span>Git</span>
+<div class="inner-stage">
+  <section class="wrap page-block">
+    <div class="about-hero hero-enter" style="--d:0ms" data-glass-sheen>
+      <div class="about-avatar-wrap">
+        <img class="about-avatar" src="{{ site.avatar | relative_url }}" alt="{{ site.author }}" width="96" height="96">
+        <span class="about-status-dot" title="持续折腾中" aria-hidden="true"></span>
+      </div>
+      <div class="about-hero-body">
+        <div class="page-hero-kicker">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>正在折腾 · 科学计算与工具链</span>
+        </div>
+        <h1>{{ site.author }}<span class="about-nick">/ {{ site.nickname }}</span></h1>
+        <p class="about-bio">{{ site.bio }}</p>
+        <div class="about-links">
+          <a class="pill-solid pill-sm" href="{{ site.social.github }}" target="_blank" rel="noopener">GitHub</a>
+          <a class="pill-outline pill-sm" href="{{ site.social.csdn }}" target="_blank" rel="noopener">CSDN</a>
+          <button type="button" class="share-btn" data-copy="{{ site.social.email_raw | default: '1853525104@qq.com' }}">复制邮箱</button>
+          <a class="share-btn" href="{{ '/subscribe.html' | relative_url }}">RSS 订阅</a>
+        </div>
       </div>
     </div>
-    <div class="about-card">
-      <h3>关于这个博客</h3>
-      <p class="about-text">主要记录 Java、C 语言数据结构、MySQL、C# 与 STM32 嵌入式的学习笔记，以及真实项目的踩坑与排查过程。从 {{ site.since }} 年开始持续更新，目前共 {{ site.posts.size }} 篇。</p>
-    </div>
-  </div>
 
-  <div class="about-note">
-    <p>「不必仰望别人，自己亦是风景」</p>
-    <p class="about-note-sub">想看看我做过哪些开源工具？<a href="{{ '/projects.html' | relative_url }}">前往项目集浏览</a></p>
-  </div>
-</section>
+    <div class="about-grid">
+      <div class="about-card motion-reveal" data-glass-sheen>
+        <h3>现在在做</h3>
+        <ul>
+          <li>科学计算流程自动化（GROMACS 分子动力学）</li>
+          <li>超算集群作业提交工具</li>
+          <li>Web 全栈小项目</li>
+        </ul>
+      </div>
+      <div class="about-card motion-reveal" data-glass-sheen>
+        <h3>正在学习</h3>
+        <ul>
+          <li>HarmonyOS 应用开发（ArkTS）</li>
+          <li>FastAPI 与 OpenCV 机器视觉</li>
+          <li>C# 与 .NET 桌面开发</li>
+        </ul>
+      </div>
+      <div class="about-card motion-reveal" data-glass-sheen>
+        <h3>常用技术栈</h3>
+        <div class="skill-tags">
+          <span>Python</span><span>C</span><span>C#</span><span>Java</span>
+          <span>JavaScript</span><span>TypeScript</span><span>ArkTS</span>
+          <span>MySQL</span><span>HTML / CSS</span><span>Keil</span><span>Git</span>
+        </div>
+      </div>
+      <div class="about-card motion-reveal" data-glass-sheen>
+        <h3>关于这个博客</h3>
+        <p class="about-text">主要记录 Java、C 语言数据结构、MySQL、C# 与 STM32 嵌入式的学习笔记，以及真实项目的踩坑与排查过程。从 {{ site.since }} 年开始持续更新，目前共 {{ site.posts.size }} 篇。</p>
+      </div>
+    </div>
+
+    <div class="about-note motion-reveal" data-glass-sheen>
+      <p>「不必仰望别人，自己亦是风景」</p>
+      <p class="about-note-sub">想看看我做过哪些开源工具？<a href="{{ '/projects.html' | relative_url }}">前往项目集浏览 ❯</a></p>
+    </div>
+  </section>
+</div>

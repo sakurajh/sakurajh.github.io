@@ -92,29 +92,36 @@ layout: default
   {% include post-feature.html post=feat %}
 {% endif %}
 
-<!-- Band 3A: 100vw Apple 经典 2-Up 50/50 满幅开源项目双拼矩阵（华为帷幕展开 + 视差 + 3D 悬停） -->
+<!-- Band 3A: 100vw Apple 液态玻璃圆角 2-Up 50/50 动态展示矩阵（漂浮光晕 + 悬浮硬件 + 跟随高光） -->
 <section class="promo-grid-band" id="projectsBand" data-dock-chapter="开源项目" aria-label="精选开源项目展示">
   <div class="promo-grid curtain-stage" data-curtain>
+    {% assign tile_idx = 0 %}
     {% for p in site.data.projects %}
       {% if p.featured %}
         {% assign tile_theme = 'tile-dark' %}
         {% assign tile_img = '/assets/img/showcase/proj-hpc-dark.webp' %}
         {% assign tile_short = '西电超算图形化 JSUB 作业提交，一键生成集群脚本。' %}
+        {% assign tile_kicker = 'HPC · 超算工具' %}
         {% if p.repo == 'md-workflow-manager' %}
           {% assign tile_theme = 'tile-light' %}
           {% assign tile_img = '/assets/img/showcase/proj-md-light.webp' %}
           {% assign tile_short = '分子动力学全流程自动化，Windows 界面驱动 WSL2 算力。' %}
+          {% assign tile_kicker = 'GROMACS · 科学计算' %}
         {% elsif p.repo == 'python-emotion-system' %}
           {% assign tile_theme = 'tile-sky' %}
           {% assign tile_img = '/assets/img/showcase/proj-ai-light.webp' %}
           {% assign tile_short = 'FastAPI 实时情绪识别、OCR 组卷与 AI 学情画像。' %}
+          {% assign tile_kicker = 'FastAPI · 机器视觉' %}
         {% elsif p.repo == 'travel-journal' %}
           {% assign tile_theme = 'tile-dark' %}
           {% assign tile_img = '/assets/img/showcase/proj-camera-dark.webp' %}
           {% assign tile_short = '复古胶片感旅行摄影日志，Supabase 驱动极速呈现。' %}
+          {% assign tile_kicker = 'Web · 胶片影像志' %}
         {% endif %}
-        <article class="promo-tile {{ tile_theme }} motion-reveal">
+        <article class="promo-tile {{ tile_theme }} motion-reveal" data-glass-sheen style="--tile-i: {{ tile_idx }};">
+          <span class="tile-auto-sheen" aria-hidden="true"></span>
           <div class="promo-tile-copy">
+            <span class="promo-tile-badge">{{ tile_kicker }}</span>
             <h3>{{ p.name }}</h3>
             <p>{{ tile_short }}</p>
             <div class="apple-cta-row">
@@ -123,12 +130,16 @@ layout: default
             </div>
           </div>
           <div class="promo-tile-media">
+            <span class="tile-aura" aria-hidden="true"></span>
             <div class="promo-tile-parallax" data-parallax-media>
-              <img src="{{ tile_img | relative_url }}" alt="{{ p.name }}" loading="lazy" decoding="async">
+              <div class="tile-idle-float">
+                <img src="{{ tile_img | relative_url }}" alt="{{ p.name }}" loading="lazy" decoding="async">
+              </div>
             </div>
           </div>
           <span class="tile-sheen" aria-hidden="true"></span>
         </article>
+        {% assign tile_idx = tile_idx | plus: 1 %}
       {% endif %}
     {% endfor %}
   </div>
@@ -143,7 +154,7 @@ layout: default
 
   <div class="hl-viewport">
     <div class="hl-track" id="hlTrack">
-      <article class="hl-slide hl-light is-active-slide">
+      <article class="hl-slide hl-light is-active-slide" data-glass-sheen>
         <div class="hl-copy">
           <span class="hl-tag">STM32 &amp; 硬件设计</span>
           <h3>从寄存器时序到电池休眠预算，每一步都在示波器上验证。</h3>
@@ -154,7 +165,7 @@ layout: default
         </div>
       </article>
 
-      <article class="hl-slide hl-dark">
+      <article class="hl-slide hl-dark" data-glass-sheen>
         <div class="hl-copy">
           <span class="hl-tag">Java / Spring Boot 排查</span>
           <h3>CVE 授权绕过、JVM 紧凑对象头与真实生产现场复盘。</h3>
@@ -165,7 +176,7 @@ layout: default
         </div>
       </article>
 
-      <article class="hl-slide hl-light">
+      <article class="hl-slide hl-light" data-glass-sheen>
         <div class="hl-copy">
           <span class="hl-tag">MySQL &amp; 科学计算</span>
           <h3>索引回表、最左前缀与 GROMACS 分子动力学工作流拆解。</h3>
@@ -176,7 +187,7 @@ layout: default
         </div>
       </article>
 
-      <article class="hl-slide hl-dark">
+      <article class="hl-slide hl-dark" data-glass-sheen>
         <div class="hl-copy">
           <span class="hl-tag">FastAPI · MCP · 超算工具</span>
           <h3>百行手写无状态 MCP Server，把重复工程变成一键工具。</h3>
@@ -219,7 +230,7 @@ layout: default
 
     {% include pager.html %}
 
-    <aside class="author-strip motion-reveal" aria-label="关于作者">
+    <aside class="author-strip motion-reveal" data-glass-sheen aria-label="关于作者">
       <img class="author-strip-avatar" src="{{ site.avatar | relative_url }}" alt="{{ site.author }}" width="64" height="64">
       <div class="author-strip-info">
         <div class="author-strip-title">

@@ -149,6 +149,9 @@
   }
 
   if (searchBtn) searchBtn.addEventListener('click', openSearch);
+  $$('[data-open-search]').forEach(function (btn) {
+    btn.addEventListener('click', openSearch);
+  });
   if (modal) {
     modal.addEventListener('click', function (e) {
       if (e.target === modal) closeSearch();
@@ -177,23 +180,29 @@
     });
   }
 
-  /* ------------------------- 顶部阅读进度条 ------------------------- */
+  /* ------------------------- 顶部阅读进度条 + 目录阅读百分比 ------------------------- */
   var bar = $('#progressBar');
   var article = $('#postContent');
-  if (bar && article) {
+  var tocPct = $('#tocPct');
+  var tocMiniBar = $('#tocMiniBar');
+  if ((bar || tocPct || tocMiniBar) && article) {
     var updateProgress = function () {
       var rect = article.getBoundingClientRect();
       var total = rect.height - window.innerHeight * 0.4;
       var scrolled = Math.min(Math.max(-rect.top + window.innerHeight * 0.4, 0), Math.max(total, 1));
-      bar.style.width = (scrolled / Math.max(total, 1)) * 100 + '%';
+      var ratio = Math.min(Math.max(scrolled / Math.max(total, 1), 0), 1);
+      if (bar) bar.style.width = (ratio * 100).toFixed(2) + '%';
+      if (tocMiniBar) tocMiniBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+      if (tocPct) tocPct.textContent = Math.round(ratio * 100) + '%';
     };
     updateProgress();
     window.addEventListener('scroll', updateProgress, { passive: true });
     window.addEventListener('resize', updateProgress);
   }
 
-  /* ------------------------- 自动生成目录 ------------------------- */
+  /* ------------------------- 自动生成目录 + 液态玻璃滑动高亮指示条 ------------------------- */
   var tocList = $('#tocList');
+  var tocIndicator = $('#tocIndicator');
   if (tocList && article) {
     var heads = $$('h2, h3', article);
     if (!heads.length) {
@@ -217,14 +226,21 @@
 
       var links = $$('a', tocList);
       var spy = function () {
-        var current = null;
+        var current = 0;
         heads.forEach(function (h, i) {
           if (h.getBoundingClientRect().top < 124) current = i;
         });
         links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+        if (tocIndicator && links[current]) {
+          var activeLink = links[current];
+          tocIndicator.style.opacity = '1';
+          tocIndicator.style.height = Math.max(18, activeLink.offsetHeight - 6) + 'px';
+          tocIndicator.style.transform = 'translate3d(0,' + (activeLink.offsetTop + 3) + 'px,0)';
+        }
       };
       spy();
       window.addEventListener('scroll', spy, { passive: true });
+      window.addEventListener('resize', spy);
     }
   }
 

@@ -4,74 +4,86 @@ title: 项目
 seo_title: "项目集 · 我做过和正在做的开源项目 — 赵华的个人博客"
 description: "我在 GitHub 上的开源项目与学习仓库，包括 GPU 切换助手、Markdown 工作流管理器、STM32 外设实验代码、Three.js 数字孪生页面与科学计算流程自动化脚本，每项都附了项目说明和用到的技术栈。"
 ---
-<section class="wrap page-block">
-  <header class="page-head">
-    <h1>开源项目</h1>
-    <p class="page-sub">个人开源工具与学习仓库，点击任意项目前往 GitHub 查看源码。</p>
-  </header>
-
-  <div class="filter-bar" id="filterBar" role="group" aria-label="按类别筛选项目">
-    <button class="filter-btn is-active" type="button" data-filter="all">全部</button>
-    <button class="filter-btn" type="button" data-filter="desktop">桌面工具</button>
-    <button class="filter-btn" type="button" data-filter="web">Web</button>
-    <button class="filter-btn" type="button" data-filter="embedded">嵌入式</button>
-    <button class="filter-btn" type="button" data-filter="harmony">鸿蒙</button>
-    <button class="filter-btn" type="button" data-filter="learn">学习仓库</button>
-  </div>
-
-  <div class="project-grid">
-    {% for p in site.data.projects %}
-      {% assign p_img = '' %}
-      {% assign p_stage = '' %}
-      {% if p.repo == 'gpu-switch-helper' %}
-        {% assign p_img = '/assets/img/showcase/proj-hpc-dark.webp' %}
-        {% assign p_stage = 'stage-dark' %}
-      {% elsif p.repo == 'md-workflow-manager' %}
-        {% assign p_img = '/assets/img/showcase/proj-md-light.webp' %}
-        {% assign p_stage = 'stage-light' %}
-      {% elsif p.repo == 'python-emotion-system' %}
-        {% assign p_img = '/assets/img/showcase/proj-ai-light.webp' %}
-        {% assign p_stage = 'stage-sky' %}
-      {% elsif p.repo == 'travel-journal' %}
-        {% assign p_img = '/assets/img/showcase/proj-camera-dark.webp' %}
-        {% assign p_stage = 'stage-dark' %}
-      {% endif %}
-    <article class="project-card{% if p.featured %} is-featured{% endif %}" data-repo="{{ p.repo }}" data-tags="{{ p.group }}">
-      {% if p_img != '' %}
-      <div class="project-media {{ p_stage }}">
-        <img src="{{ p_img | relative_url }}" alt="{{ p.name }}" loading="lazy" decoding="async">
+<div class="inner-stage">
+  <section class="wrap page-block">
+    <header class="page-head page-hero hero-enter" style="--d:0ms" data-glass-sheen>
+      <div class="page-hero-kicker">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Open Source · {{ site.data.projects.size }} 个仓库</span>
       </div>
-      {% endif %}
-      <div class="project-card-inner">
-        <div class="project-top">
-          <span class="lang-dot" style="background: {{ p.color }}"></span>
-          <span class="project-lang">{{ p.lang }}</span>
-          {% if p.featured %}<span class="chip chip-signal">精选</span>{% endif %}
+      <h1>开源项目</h1>
+      <p class="page-sub">个人开源工具与学习仓库，覆盖超算脚本、科学计算工作流、嵌入式与 Web 应用。</p>
+    </header>
+
+    <div class="filter-bar" id="filterBar" role="group" aria-label="按类别筛选项目">
+      <span class="filter-thumb" id="filterThumb" aria-hidden="true"></span>
+      <button class="filter-btn is-active" type="button" data-filter="all">全部</button>
+      <button class="filter-btn" type="button" data-filter="desktop">桌面工具</button>
+      <button class="filter-btn" type="button" data-filter="web">Web</button>
+      <button class="filter-btn" type="button" data-filter="embedded">嵌入式</button>
+      <button class="filter-btn" type="button" data-filter="harmony">鸿蒙</button>
+      <button class="filter-btn" type="button" data-filter="learn">学习仓库</button>
+    </div>
+
+    <div class="project-grid">
+      {% assign p_idx = 0 %}
+      {% for p in site.data.projects %}
+        {% assign p_img = '' %}
+        {% assign p_stage = '' %}
+        {% if p.repo == 'gpu-switch-helper' %}
+          {% assign p_img = '/assets/img/showcase/proj-hpc-dark.webp' %}
+          {% assign p_stage = 'stage-dark' %}
+        {% elsif p.repo == 'md-workflow-manager' %}
+          {% assign p_img = '/assets/img/showcase/proj-md-light.webp' %}
+          {% assign p_stage = 'stage-light' %}
+        {% elsif p.repo == 'python-emotion-system' %}
+          {% assign p_img = '/assets/img/showcase/proj-ai-light.webp' %}
+          {% assign p_stage = 'stage-sky' %}
+        {% elsif p.repo == 'travel-journal' %}
+          {% assign p_img = '/assets/img/showcase/proj-camera-dark.webp' %}
+          {% assign p_stage = 'stage-dark' %}
+        {% endif %}
+      <article class="project-card{% if p.featured %} is-featured{% endif %} motion-reveal" data-glass-sheen data-repo="{{ p.repo }}" data-tags="{{ p.group }}" style="--tile-i: {{ p_idx }};">
+        {% if p_img != '' %}
+        <div class="project-media {{ p_stage }}">
+          <span class="tile-aura" aria-hidden="true"></span>
+          <div class="tile-idle-float">
+            <img src="{{ p_img | relative_url }}" alt="{{ p.name }}" loading="lazy" decoding="async">
+          </div>
         </div>
+        {% endif %}
+        <div class="project-card-inner">
+          <div class="project-top">
+            <span class="lang-dot" style="background: {{ p.color }}"></span>
+            <span class="project-lang">{{ p.lang }}</span>
+            {% if p.featured %}<span class="chip chip-signal">精选</span>{% endif %}
+          </div>
 
-        <h3>
-          <a href="https://github.com/sakurajh/{{ p.repo }}" target="_blank" rel="noopener">{{ p.name }}</a>
-        </h3>
+          <h3>
+            <a href="https://github.com/sakurajh/{{ p.repo }}" target="_blank" rel="noopener">{{ p.name }}</a>
+          </h3>
 
-        <p class="project-desc">{{ p.desc }}</p>
+          <p class="project-desc">{{ p.desc }}</p>
 
-        <div class="project-tags">
-          {% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}
+          <div class="project-tags">
+            {% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}
+          </div>
+
+          <div class="project-foot">
+            <span class="stars" title="GitHub Star">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="m12 17.3-6.2 3.7 1.7-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.5 4.7 1.7 7.1z"/></svg>
+              <b data-stars>–</b>
+            </span>
+            <a class="project-link" href="https://github.com/sakurajh/{{ p.repo }}" target="_blank" rel="noopener">查看源码 ❯</a>
+          </div>
         </div>
+      </article>
+      {% assign p_idx = p_idx | plus: 1 %}
+      {% endfor %}
+    </div>
 
-        <div class="project-foot">
-          <span class="stars" title="GitHub Star">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="m12 17.3-6.2 3.7 1.7-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.5 4.7 1.7 7.1z"/></svg>
-            <b data-stars>–</b>
-          </span>
-          <a class="project-link" href="https://github.com/sakurajh/{{ p.repo }}" target="_blank" rel="noopener">查看源码 ❯</a>
-        </div>
-      </div>
-    </article>
-    {% endfor %}
-  </div>
-
-  <p class="project-more">
-    <a class="pill-outline" href="https://github.com/sakurajh?tab=repositories" target="_blank" rel="noopener">在 GitHub 上查看全部仓库</a>
-  </p>
-</section>
+    <p class="project-more">
+      <a class="pill-outline" href="https://github.com/sakurajh?tab=repositories" target="_blank" rel="noopener">在 GitHub 上查看全部仓库</a>
+    </p>
+  </section>
+</div>

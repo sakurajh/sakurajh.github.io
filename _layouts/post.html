@@ -3,129 +3,146 @@ layout: default
 ---
 <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
-<article class="post-layout wrap">
-  <div class="post-main">
-    {% assign cat0 = page.categories | first %}
-    {% include cat-label.html cat=cat0 %}
-    <nav class="crumbs" aria-label="面包屑导航">
-      <a href="{{ '/' | relative_url }}">首页</a>
-      {% if cat0 and cat_label != '' %}
-      <span class="sep" aria-hidden="true">/</span>
-      <a href="{{ '/categories.html' | relative_url }}#{{ cat0 }}">{{ cat_label }}</a>
-      {% endif %}
-      <span class="sep" aria-hidden="true">/</span>
-      <span class="cur">{{ page.title | truncate: 28 }}</span>
-    </nav>
+<div class="inner-stage post-stage">
+  <article class="post-layout wrap">
+    <div class="post-main">
+      {% assign cat0 = page.categories | first %}
+      {% include cat-label.html cat=cat0 %}
+      {% assign words = page.content | strip_html | size %}
 
-    <header class="post-head">
-      <div class="post-chips">
-        {% assign cat = page.categories | first %}
-        {% include cat-label.html cat=cat %}
-        {% if cat and cat_label != '' %}<a class="chip" href="{{ '/categories.html' | relative_url }}#{{ cat }}">{{ cat_label }}</a>{% endif %}
-        {% for tag in page.tags %}<a class="chip chip-ghost" href="{{ '/tags.html' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}
-      </div>
-      <h1>{{ page.title }}</h1>
-      <div class="post-meta">
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time>
-        {% assign words = page.content | strip_html | size %}
-        <span>约 {{ words | divided_by: 400 | plus: 1 }} 分钟阅读</span>
-        <span>{{ words }} 字</span>
-      </div>
-    </header>
-
-    <div class="post-content markdown-body" id="postContent">
-      {{ content }}
-    </div>
-
-    <div class="share-bar">
-      <span class="share-label">分享文章</span>
-      <button class="share-btn" data-share="copy" type="button">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M6 15V6a2 2 0 0 1 2-2h9"/></svg>
-        复制链接
-      </button>
-      <button class="share-btn" data-share="weibo" type="button">微博</button>
-      <button class="share-btn" data-share="x" type="button">X</button>
-      <button class="share-btn" data-share="print" type="button">打印</button>
-    </div>
-
-    <nav class="post-nav" aria-label="上下篇">
-      {% if page.previous %}
-        <a class="post-nav-item" href="{{ page.previous.url | relative_url }}">
-          <span class="k">上一篇</span>
-          <b>{{ page.previous.title }}</b>
-        </a>
-      {% endif %}
-      {% if page.next %}
-        <a class="post-nav-item right" href="{{ page.next.url | relative_url }}">
-          <span class="k">下一篇</span>
-          <b>{{ page.next.title }}</b>
-        </a>
-      {% endif %}
-    </nav>
-
-    <p class="post-back"><a href="{{ '/' | relative_url }}">返回首页</a></p>
-
-    <div class="license">
-      <span class="license-badge">CC BY-NC-SA 4.0</span>
-      <p>本文由 <a href="{{ '/about.html' | relative_url }}">赵华</a> 创作，采用
-        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" target="_blank" rel="noopener nofollow">知识共享 署名-非商业性使用-相同方式共享 4.0</a> 许可协议。
-        转载请注明作者并附上<a href="{{ page.url | absolute_url }}">原文链接</a>。</p>
-    </div>
-
-    {% assign cat = page.categories | first %}
-    {% if cat %}
-    {% assign related = site.categories[cat] %}
-    {% if related.size > 1 %}
-    <section class="related">
-      <h3>同类文章</h3>
-      <div class="related-list">
-        {% for p in related limit:5 %}
-          {% if p.url != page.url %}
-          <a class="related-item" href="{{ p.url | relative_url }}">
-            <b>{{ p.title }}</b>
-            <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%Y-%m-%d' }}</time>
-          </a>
+      <header class="post-hero-card hero-enter" style="--d:0ms" data-glass-sheen>
+        <nav class="crumbs crumbs-pill" aria-label="面包屑导航">
+          <a href="{{ '/' | relative_url }}">首页</a>
+          {% if cat0 and cat_label != '' %}
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="{{ '/categories.html' | relative_url }}#{{ cat0 }}">{{ cat_label }}</a>
           {% endif %}
-        {% endfor %}
+          <span class="sep" aria-hidden="true">/</span>
+          <span class="cur">{{ page.title | truncate: 28 }}</span>
+        </nav>
+
+        <div class="post-chips">
+          {% if cat0 and cat_label != '' %}<a class="chip" href="{{ '/categories.html' | relative_url }}#{{ cat0 }}">{{ cat_label }}</a>{% endif %}
+          {% for tag in page.tags %}<a class="chip chip-ghost" href="{{ '/tags.html' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}
+        </div>
+
+        <h1>{{ page.title }}</h1>
+
+        <div class="post-meta">
+          <a class="post-author-pill" href="{{ '/about.html' | relative_url }}">
+            <img src="{{ site.avatar | relative_url }}" alt="{{ site.author }}" width="28" height="28">
+            <span>{{ site.author }}</span>
+          </a>
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time>
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <span>约 {{ words | divided_by: 400 | plus: 1 }} 分钟阅读</span>
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <span>{{ words }} 字</span>
+        </div>
+      </header>
+
+      <div class="post-content markdown-body" id="postContent">
+        {{ content }}
       </div>
-    </section>
-    {% endif %}
-    {% endif %}
 
-    {% if site.giscus.enabled %}
-    <section class="comments">
-      <h3>评论与讨论</h3>
-      <p class="comments-tip">使用 GitHub 账号登录即可留言（首次使用需在 giscus 中授权）</p>
-      <div class="giscus" id="giscusBox"
-           data-repo="{{ site.giscus.repo }}"
-           data-repo-id="{{ site.giscus.repo_id }}"
-           data-category="{{ site.giscus.category }}"
-           data-category-id="{{ site.giscus.category_id }}"
-           data-mapping="{{ site.giscus.mapping }}"
-           data-lang="{{ site.giscus.lang }}"></div>
-    </section>
-    {% endif %}
-  </div>
-
-  {% if page.tags contains 'mathjax' or page.mathjax %}
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-  {% endif %}
-
-  <aside class="post-aside" aria-label="文章目录与排版">
-    <div class="toc" id="toc">
-      <div class="toc-title">本页目录</div>
-      <nav id="tocList"></nav>
-    </div>
-    <div class="font-ctrl" role="group" aria-label="正文字号">
-      <span class="font-ctrl-label">正文字号</span>
-      <div class="font-ctrl-group">
-        <button type="button" data-font="-1" aria-label="缩小字号">A−</button>
-        <button type="button" data-font="0" aria-label="默认字号">A</button>
-        <button type="button" data-font="1" aria-label="放大字号">A+</button>
+      <div class="share-bar" data-glass-sheen>
+        <span class="share-label">分享文章</span>
+        <button class="share-btn" data-share="copy" type="button">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M6 15V6a2 2 0 0 1 2-2h9"/></svg>
+          复制链接
+        </button>
+        <button class="share-btn" data-share="weibo" type="button">微博</button>
+        <button class="share-btn" data-share="x" type="button">X</button>
+        <button class="share-btn" data-share="print" type="button">打印</button>
       </div>
+
+      <nav class="post-nav" aria-label="上下篇">
+        {% if page.previous %}
+          <a class="post-nav-item" data-glass-sheen href="{{ page.previous.url | relative_url }}">
+            <span class="k">← 上一篇</span>
+            <b>{{ page.previous.title }}</b>
+          </a>
+        {% endif %}
+        {% if page.next %}
+          <a class="post-nav-item right" data-glass-sheen href="{{ page.next.url | relative_url }}">
+            <span class="k">下一篇 →</span>
+            <b>{{ page.next.title }}</b>
+          </a>
+        {% endif %}
+      </nav>
+
+      <p class="post-back"><a href="{{ '/' | relative_url }}">← 返回首页</a></p>
+
+      <div class="license" data-glass-sheen>
+        <span class="license-badge">CC BY-NC-SA 4.0</span>
+        <p>本文由 <a href="{{ '/about.html' | relative_url }}">赵华</a> 创作，采用
+          <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" target="_blank" rel="noopener nofollow">知识共享 署名-非商业性使用-相同方式共享 4.0</a> 许可协议。
+          转载请注明作者并附上<a href="{{ page.url | absolute_url }}">原文链接</a>。</p>
+      </div>
+
+      {% if cat0 %}
+      {% assign related = site.categories[cat0] %}
+      {% if related.size > 1 %}
+      <section class="related" data-glass-sheen>
+        <h3>同类文章</h3>
+        <div class="related-list">
+          {% for p in related limit:5 %}
+            {% if p.url != page.url %}
+            <a class="related-item" href="{{ p.url | relative_url }}">
+              <b>{{ p.title }}</b>
+              <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%Y-%m-%d' }}</time>
+            </a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+      {% endif %}
+
+      {% if site.giscus.enabled %}
+      <section class="comments" data-glass-sheen>
+        <h3>评论与讨论</h3>
+        <p class="comments-tip">使用 GitHub 账号登录即可留言（首次使用需在 giscus 中授权）</p>
+        <div class="giscus" id="giscusBox"
+             data-repo="{{ site.giscus.repo }}"
+             data-repo-id="{{ site.giscus.repo_id }}"
+             data-category="{{ site.giscus.category }}"
+             data-category-id="{{ site.giscus.category_id }}"
+             data-mapping="{{ site.giscus.mapping }}"
+             data-lang="{{ site.giscus.lang }}"></div>
+      </section>
+      {% endif %}
     </div>
-  </aside>
-</article>
+
+    {% if page.tags contains 'mathjax' or page.mathjax %}
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    {% endif %}
+
+    <aside class="post-aside" aria-label="文章目录与排版">
+      <div class="toc toc-card" id="toc" data-glass-sheen>
+        <div class="toc-head">
+          <span class="toc-title">本页目录</span>
+          <span class="toc-pct" id="tocPct">0%</span>
+        </div>
+        <div class="toc-meter" aria-hidden="true"><i id="tocMiniBar"></i></div>
+        <div class="toc-nav-wrap">
+          <span class="toc-indicator" id="tocIndicator" aria-hidden="true"></span>
+          <nav id="tocList"></nav>
+        </div>
+      </div>
+
+      <div class="font-ctrl" role="group" aria-label="正文字号" data-glass-sheen>
+        <span class="font-ctrl-label">正文字号</span>
+        <div class="font-ctrl-group">
+          <button type="button" data-font="-1" aria-label="缩小字号">A−</button>
+          <button type="button" data-font="0" aria-label="默认字号">A</button>
+          <button type="button" data-font="1" aria-label="放大字号">A+</button>
+        </div>
+      </div>
+    </aside>
+  </article>
+</div>
 
 <!-- 移动端目录 -->
 <button class="toc-fab" id="tocFab" type="button" aria-label="打开目录">

@@ -4,34 +4,46 @@ title: 归档
 seo_title: "文章归档 · 全部技术文章按时间线索引 — 赵华的个人博客"
 description: "按年份和月份排列的全部技术文章归档。涵盖 Java 与 Spring Boot、C 语言与数据结构、MySQL 索引优化、STM32 嵌入式、Python 后端与桌面工具，方便按时间线从头翻阅，或直接找你需要的那一篇。"
 ---
-<section class="wrap page-block">
-  <header class="page-head">
-    <h1>文章归档</h1>
-    <p class="page-sub">共 {{ site.posts.size }} 篇文章，按发布年份倒序排列（自 {{ site.posts.last.date | date: '%Y 年' }} 起）。</p>
-  </header>
-
-  {% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
-  <div class="archive-wrap">
-    {% for year in posts_by_year %}
-    <section class="archive-year" id="y-{{ year.name }}">
-      <div class="archive-head">
-        <h2>{{ year.name }}</h2>
-        <span class="cat-count">{{ year.items.size }} 篇</span>
+<div class="inner-stage">
+  <section class="wrap page-block">
+    <header class="page-head page-hero hero-enter" style="--d:0ms" data-glass-sheen>
+      <div class="page-hero-kicker">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Timeline · 自 {{ site.posts.last.date | date: '%Y 年' }} 起</span>
       </div>
-      <ul class="archive-list">
-        {% for post in year.items %}
-        {% assign c = post.categories | first %}
-        {% include cat-label.html cat=c %}
-        <li>
-          <a href="{{ post.url | relative_url }}">
-            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m-%d' }}</time>
-            <span class="pl-title">{{ post.title }}</span>
-            <em class="pl-cat">{{ cat_label }}</em>
-          </a>
-        </li>
-        {% endfor %}
-      </ul>
-    </section>
-    {% endfor %}
-  </div>
-</section>
+      <h1>文章归档</h1>
+      <p class="page-sub">共 {{ site.posts.size }} 篇实战笔记与排查记录，按发布年份倒序排列。</p>
+    </header>
+
+    {% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+    <nav class="cat-jump year-jump" aria-label="快速跳转年份">
+      {% for year in posts_by_year %}
+      <a class="tag-pill" href="#y-{{ year.name }}">{{ year.name }}<em>{{ year.items.size }}</em></a>
+      {% endfor %}
+    </nav>
+
+    <div class="archive-wrap">
+      {% for year in posts_by_year %}
+      <section class="archive-year motion-reveal" id="y-{{ year.name }}" data-glass-sheen>
+        <div class="archive-head">
+          <span class="year-pill">{{ year.name }}</span>
+          <span class="cat-count">{{ year.items.size }} 篇</span>
+        </div>
+        <ul class="archive-list">
+          {% for post in year.items %}
+          {% assign c = post.categories | first %}
+          {% include cat-label.html cat=c %}
+          <li>
+            <a href="{{ post.url | relative_url }}">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m-%d' }}</time>
+              <span class="pl-title">{{ post.title }}</span>
+              {% if cat_label and cat_label != '' %}<em class="pl-cat">{{ cat_label }}</em>{% endif %}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    </div>
+  </section>
+</div>

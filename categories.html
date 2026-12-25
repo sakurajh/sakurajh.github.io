@@ -4,39 +4,48 @@ title: 分类
 seo_title: "文章分类 · Java / C / MySQL / 嵌入式 / Web 后端 — 赵华的个人博客"
 description: "按技术方向浏览全部文章。分为 Java 与 Spring Boot、C 语言与数据结构、MySQL 数据库、STM32 与嵌入式硬件、Python 与 FastAPI 后端、C# 桌面开发等分类，适合按主题系统性地连续阅读。"
 ---
-<section class="wrap page-block">
-  <header class="page-head">
-    <h1>文章分类</h1>
-    <p class="page-sub">共 {{ site.posts.size }} 篇文章，整理为 {{ site.categories.size }} 个技术主题。</p>
-  </header>
+<div class="inner-stage">
+  <section class="wrap page-block">
+    <header class="page-head page-hero hero-enter" style="--d:0ms" data-glass-sheen>
+      <div class="page-hero-kicker">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Topics · {{ site.categories.size }} 个技术方向</span>
+      </div>
+      <h1>文章分类</h1>
+      <p class="page-sub">共 {{ site.posts.size }} 篇文章，按技术主题系统归档，点击标签即可即时筛选或定位。</p>
+    </header>
 
-  {% assign cats = site.categories | sort %}
-  <nav class="cat-jump" aria-label="快速跳转分类">
-    {% for cat in cats %}
-    {% assign cat_key = cat[0] %}
-    {% include cat-label.html cat=cat_key %}
-    <a class="tag-pill" href="#{{ cat[0] }}">{{ cat_label }}<em>{{ cat[1].size }}</em></a>
-    {% endfor %}
-  </nav>
-
-  {% for cat in cats %}
-  {% assign cat_key = cat[0] %}
-  {% include cat-label.html cat=cat_key %}
-  <section class="cat-block" id="{{ cat[0] }}">
-    <div class="cat-head">
-      <h2>{{ cat_label }}</h2>
-      <span class="cat-count">{{ cat[1].size }} 篇</span>
-    </div>
-    <ul class="post-list">
-      {% for post in cat[1] %}
-      <li>
-        <a href="{{ post.url | relative_url }}">
-          <span class="pl-title">{{ post.title }}</span>
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
-        </a>
-      </li>
+    {% assign cats = site.categories | sort %}
+    <div class="cat-jump glass-pill-bar" id="catFilterBar" role="group" aria-label="筛选或跳转分类">
+      <button class="tag-pill is-active" type="button" data-cat-filter="all">全部<em>{{ site.posts.size }}</em></button>
+      {% for cat in cats %}
+      {% assign cat_key = cat[0] %}
+      {% include cat-label.html cat=cat_key %}
+      <a class="tag-pill" href="#{{ cat[0] }}" data-cat-filter="{{ cat[0] }}">{{ cat_label }}<em>{{ cat[1].size }}</em></a>
       {% endfor %}
-    </ul>
+    </div>
+
+    <div class="cat-grid">
+      {% for cat in cats %}
+      {% assign cat_key = cat[0] %}
+      {% include cat-label.html cat=cat_key %}
+      <section class="cat-block motion-reveal" id="{{ cat[0] }}" data-cat-key="{{ cat[0] }}" data-glass-sheen>
+        <div class="cat-head">
+          <h2>{{ cat_label }}</h2>
+          <span class="cat-count">{{ cat[1].size }} 篇</span>
+        </div>
+        <ul class="post-list">
+          {% for post in cat[1] %}
+          <li>
+            <a href="{{ post.url | relative_url }}">
+              <span class="pl-title">{{ post.title }}</span>
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    </div>
   </section>
-  {% endfor %}
-</section>
+</div>

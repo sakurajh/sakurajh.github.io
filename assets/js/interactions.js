@@ -385,10 +385,24 @@
     window.addEventListener('scroll', function () { applyMotionFrame(performance.now()); }, { passive: true });
   }
 
-  /* ============ 2. 2-Up 卡片精细指针 3D 硬件微倾斜 ============ */
+  /* ============ 2. 通用液态玻璃指针跟随高光 + 2-Up & 项目卡 3D 硬件微倾斜 ============ */
   if (finePointer && !reduceMotion) {
-    document.querySelectorAll('.promo-tile').forEach(function (tile) {
-      var img = tile.querySelector('.promo-tile-media img');
+    document.querySelectorAll('[data-glass-sheen]').forEach(function (surface) {
+      var sRaf = null;
+      surface.addEventListener('pointermove', function (e) {
+        var cx = e.clientX, cy = e.clientY;
+        if (sRaf) return;
+        sRaf = requestAnimationFrame(function () {
+          var r = surface.getBoundingClientRect();
+          surface.style.setProperty('--mx', (cx - r.left).toFixed(1) + 'px');
+          surface.style.setProperty('--my', (cy - r.top).toFixed(1) + 'px');
+          sRaf = null;
+        });
+      }, { passive: true });
+    });
+
+    document.querySelectorAll('.promo-tile, .project-card').forEach(function (tile) {
+      var img = tile.querySelector('.promo-tile-media img, .project-media img');
       if (!img) return;
       var tRaf = null;
       tile.addEventListener('pointermove', function (e) {
@@ -398,7 +412,7 @@
           var r = tile.getBoundingClientRect();
           var dx = (cx - r.left) / Math.max(r.width, 1) - 0.5;
           var dy = (cy - r.top) / Math.max(r.height, 1) - 0.5;
-          img.style.transform = 'translate3d(0,-8px,0) scale(1.04) rotateX(' + (-dy * 7).toFixed(2) + 'deg) rotateY(' + (dx * 8).toFixed(2) + 'deg)';
+          img.style.transform = 'perspective(900px) translate3d(0,-8px,0) scale(1.04) rotateX(' + (-dy * 7).toFixed(2) + 'deg) rotateY(' + (dx * 8).toFixed(2) + 'deg)';
           tRaf = null;
         });
       }, { passive: true });
@@ -541,10 +555,28 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove('is-visible'); }, 2000);
   }
 
-  /* ============ 6. 项目页筛选 ============ */
+  /* ============ 6. 项目页液态玻璃滑动筛选栏 + 分类/标签实时筛选 ============ */
   var filterBar = document.getElementById('filterBar');
   if (filterBar) {
     var cards = document.querySelectorAll('.project-card');
+    var filterThumb = document.getElementById('filterThumb');
+    var syncFilterThumb = function (btn) {
+      if (!filterThumb || !btn) return;
+      if (filterBar.offsetHeight > btn.offsetHeight + 18) {
+        filterBar.classList.remove('has-thumb');
+        filterThumb.style.opacity = '0';
+        return;
+      }
+      filterBar.classList.add('has-thumb');
+      filterThumb.style.opacity = '1';
+      filterThumb.style.width = btn.offsetWidth + 'px';
+      filterThumb.style.transform = 'translate3d(' + (btn.offsetLeft - 5) + 'px,0,0)';
+    };
+    var initActiveBtn = filterBar.querySelector('.filter-btn.is-active');
+    syncFilterThumb(initActiveBtn);
+    window.addEventListener('resize', function () {
+      syncFilterThumb(filterBar.querySelector('.filter-btn.is-active'));
+    });
     filterBar.addEventListener('click', function (e) {
       var btn = e.target.closest('.filter-btn');
       if (!btn) return;
@@ -552,6 +584,7 @@
       filterBar.querySelectorAll('.filter-btn').forEach(function (b) {
         b.classList.toggle('is-active', b === btn);
       });
+      syncFilterThumb(btn);
       cards.forEach(function (card) {
         var tags = (card.getAttribute('data-tags') || '').split('|');
         var show = key === 'all' || tags.indexOf(key) > -1;
@@ -559,6 +592,38 @@
       });
     });
   }
+
+  /* 分类页 & 标签页液态玻璃即时筛选（保留 #hash 深链直达） */
+  var wireGroupFilter = function (barId, pillAttr, blockAttr) {
+    var bar = document.getElementById(barId);
+    if (!bar) return;
+    var pills = Array.prototype.slice.call(bar.querySelectorAll('[' + pillAttr + ']'));
+    var blocks = Array.prototype.slice.call(document.querySelectorAll('[' + blockAttr + ']'));
+    var apply = function (val) {
+      pills.forEach(function (p) { p.classList.toggle('is-active', p.getAttribute(pillAttr) === val); });
+      blocks.forEach(function (b) {
+        var show = val === 'all' || b.getAttribute(blockAttr) === val;
+        b.classList.toggle('is-hidden', !show);
+        if (show) b.classList.remove('is-pre-enter');
+      });
+    };
+    bar.addEventListener('click', function (e) {
+      var pill = e.target.closest('[' + pillAttr + ']');
+      if (!pill) return;
+      e.preventDefault();
+      var val = pill.getAttribute(pillAttr);
+      apply(val);
+      if (val === 'all') history.replaceState(null, '', window.location.pathname);
+      else history.replaceState(null, '', '#' + val);
+    });
+    if (window.location.hash) {
+      var hashKey = decodeURIComponent(window.location.hash.slice(1));
+      var matched = pills.some(function (p) { return p.getAttribute(pillAttr) === hashKey; });
+      if (matched) apply(hashKey);
+    }
+  };
+  wireGroupFilter('catFilterBar', 'data-cat-filter', 'data-cat-key');
+  wireGroupFilter('tagFilterBar', 'data-tag-filter', 'data-tag-key');
 
   /* ============ 7. Giscus 评论懒加载与主题同步 ============ */
   var giscusBox = document.getElementById('giscusBox');

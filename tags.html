@@ -4,37 +4,46 @@ title: 标签
 seo_title: "标签云 · 按技术标签快速找文章 — 赵华的个人博客"
 description: "全部文章的技术标签索引，涵盖 STM32、I2C、输入捕获、MySQL 索引与慢查询、Spring Boot、FastAPI、PyInstaller、EasyEDA 等具体知识点，点标签即可筛出同一主题下的所有文章。"
 ---
-<section class="wrap page-block">
-  <header class="page-head">
-    <h1>技术标签</h1>
-    <p class="page-sub">共 {{ site.tags.size }} 个标签，索引全站 {{ site.posts.size }} 篇文章。</p>
-  </header>
+<div class="inner-stage">
+  <section class="wrap page-block">
+    <header class="page-head page-hero hero-enter" style="--d:0ms" data-glass-sheen>
+      <div class="page-hero-kicker">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Index · {{ site.tags.size }} 个技术标签</span>
+      </div>
+      <h1>技术标签</h1>
+      <p class="page-sub">索引全站 {{ site.posts.size }} 篇文章的具体知识点，点击任意标签即可即时筛选。</p>
+    </header>
 
-  <div class="tag-cloud">
-    {% assign tags = site.tags | sort %}
-    {% for tag in tags %}
-    <a class="tag-pill" href="#{{ tag[0] | slugify }}">
-      {{ tag[0] }}<em>{{ tag[1].size }}</em>
-    </a>
-    {% endfor %}
-  </div>
-
-  {% for tag in tags %}
-  <section class="tag-section" id="{{ tag[0] | slugify }}">
-    <div class="tag-head">
-      <h2>{{ tag[0] }}</h2>
-      <span class="cat-count">{{ tag[1].size }} 篇</span>
-    </div>
-    <ul class="tag-list">
-      {% for post in tag[1] %}
-      <li>
-        <a href="{{ post.url | relative_url }}">
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
-          <span>{{ post.title }}</span>
-        </a>
-      </li>
+    <div class="tag-cloud glass-pill-bar" id="tagFilterBar" role="group" aria-label="筛选技术标签">
+      {% assign tags = site.tags | sort %}
+      <button class="tag-pill is-active" type="button" data-tag-filter="all">全部标签<em>{{ site.tags.size }}</em></button>
+      {% for tag in tags %}
+      <a class="tag-pill" href="#{{ tag[0] | slugify }}" data-tag-filter="{{ tag[0] | slugify }}">
+        {{ tag[0] }}<em>{{ tag[1].size }}</em>
+      </a>
       {% endfor %}
-    </ul>
+    </div>
+
+    <div class="tag-grid">
+      {% for tag in tags %}
+      <section class="tag-section motion-reveal" id="{{ tag[0] | slugify }}" data-tag-key="{{ tag[0] | slugify }}" data-glass-sheen>
+        <div class="tag-head">
+          <h2>{{ tag[0] }}</h2>
+          <span class="cat-count">{{ tag[1].size }} 篇</span>
+        </div>
+        <ul class="tag-list">
+          {% for post in tag[1] %}
+          <li>
+            <a href="{{ post.url | relative_url }}">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+              <span>{{ post.title }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    </div>
   </section>
-  {% endfor %}
-</section>
+</div>

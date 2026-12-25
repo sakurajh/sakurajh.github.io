@@ -4,12 +4,17 @@ title: 页面走丢了
 description: 404 - 页面不存在
 permalink: /404.html
 ---
-<section class="wrap error-block">
-  <div class="error-code">404</div>
-  <h1>没有找到这个页面</h1>
-  <p class="page-sub">链接可能已经变更，或者地址存在拼写误差。试试站内搜索（按 / 键）或返回目录。</p>
-  <p class="error-actions">
-    <a class="btn btn-primary" href="{{ '/' | relative_url }}">返回首页</a>
-    <a class="btn btn-secondary" href="{{ '/categories.html' | relative_url }}">按分类浏览</a>
-  </p>
-</section>
+<div class="inner-stage">
+  <section class="wrap error-block">
+    <div class="error-card hero-enter" style="--d:0ms" data-glass-sheen>
+      <div class="error-code">404</div>
+      <h1>没有找到这个页面</h1>
+      <p class="page-sub">链接可能已经变更，或者地址存在拼写误差。试试站内搜索（按 / 键）或返回目录。</p>
+      <p class="error-actions">
+        <a class="btn btn-primary" href="{{ '/' | relative_url }}">返回首页</a>
+        <a class="btn btn-secondary" href="{{ '/categories.html' | relative_url }}">按分类浏览</a>
+        <button type="button" class="btn btn-secondary" data-open-search>打开站内搜索</button>
+      </p>
+    </div>
+  </section>
+</div>

@@ -1,12 +1,14 @@
 ---
 layout: default
 ---
-<section class="wrap page-block">
-  <header class="page-head">
-    <h1>{{ page.title }}</h1>
-    {% if page.subtitle %}<p class="page-sub">{{ page.subtitle }}</p>{% endif %}
-  </header>
-  <div class="page-content markdown-body">
-    {{ content }}
-  </div>
-</section>
+<div class="inner-stage">
+  <section class="wrap page-block">
+    <header class="page-head page-hero hero-enter" style="--d:0ms" data-glass-sheen>
+      <h1>{{ page.title }}</h1>
+      {% if page.subtitle %}<p class="page-sub">{{ page.subtitle }}</p>{% endif %}
+    </header>
+    <div class="page-content markdown-body">
+      {{ content }}
+    </div>
+  </section>
+</div>
