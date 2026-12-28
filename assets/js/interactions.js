@@ -279,11 +279,11 @@
         var orbitRy = (curPtrX * 8).toFixed(2);
         stageFan.style.transform = 'rotateX(' + orbitRx + 'deg) rotateY(' + orbitRy + 'deg)';
       }
-      if (stageMacbook && (curY > 2 || fanIntroDone)) {
+      if (stageMacbook && window.innerWidth > 720 && (curY > 2 || fanIntroDone)) {
         if (curY > 2 && !fanIntroDone) stageMacbook.style.animation = 'none';
-        var mbScale = 1 + hp * 0.09;
+        var mbScale = 0.92 + hp * 0.08;
         var mbY = -12 * hp;
-        stageMacbook.style.transform = 'translate3d(0,' + mbY.toFixed(2) + 'px,0) scale(' + mbScale.toFixed(4) + ')';
+        stageMacbook.style.transform = 'translate3d(0,' + mbY.toFixed(2) + 'px,180px) scale(' + mbScale.toFixed(4) + ')';
       }
       if (fanIntroDone || curY > 2) {
         if (curY > 2 && !fanIntroDone) {
@@ -296,10 +296,10 @@
         fanHoverCur.farL = lerp(fanHoverCur.farL, fanHover.farL, 0.16);
         fanHoverCur.midR = lerp(fanHoverCur.midR, fanHover.midR, 0.16);
         fanHoverCur.farR = lerp(fanHoverCur.farR, fanHover.farR, 0.16);
-        if (fanMidL) fanMidL.style.transform = 'translate3d(' + (-48 * hp - 10 * fanHoverCur.midL).toFixed(1) + 'px,' + (10 - 16 * hp - 16 * fanHoverCur.midL).toFixed(1) + 'px,' + (34 * fanHoverCur.midL).toFixed(1) + 'px) rotateY(' + (22 + 10 * hp - 16 * fanHoverCur.midL).toFixed(1) + 'deg) scale(' + (0.94 + 0.03 * hp + 0.06 * fanHoverCur.midL).toFixed(3) + ')';
-        if (fanFarL) fanFarL.style.transform = 'translate3d(' + (-86 * hp - 18 * fanHoverCur.farL).toFixed(1) + 'px,' + (22 - 20 * hp - 18 * fanHoverCur.farL).toFixed(1) + 'px,' + (44 * fanHoverCur.farL).toFixed(1) + 'px) rotateY(' + (30 + 12 * hp - 22 * fanHoverCur.farL).toFixed(1) + 'deg) scale(' + (0.84 + 0.04 * hp + 0.08 * fanHoverCur.farL).toFixed(3) + ')';
-        if (fanMidR) fanMidR.style.transform = 'translate3d(' + (48 * hp + 10 * fanHoverCur.midR).toFixed(1) + 'px,' + (10 - 16 * hp - 16 * fanHoverCur.midR).toFixed(1) + 'px,' + (34 * fanHoverCur.midR).toFixed(1) + 'px) rotateY(' + (-22 - 10 * hp + 16 * fanHoverCur.midR).toFixed(1) + 'deg) scale(' + (0.94 + 0.03 * hp + 0.06 * fanHoverCur.midR).toFixed(3) + ')';
-        if (fanFarR) fanFarR.style.transform = 'translate3d(' + (86 * hp + 18 * fanHoverCur.farR).toFixed(1) + 'px,' + (22 - 20 * hp - 18 * fanHoverCur.farR).toFixed(1) + 'px,' + (44 * fanHoverCur.farR).toFixed(1) + 'px) rotateY(' + (-30 - 12 * hp + 22 * fanHoverCur.farR).toFixed(1) + 'deg) scale(' + (0.84 + 0.04 * hp + 0.08 * fanHoverCur.farR).toFixed(3) + ')';
+        if (fanMidL) fanMidL.style.transform = 'translate3d(' + (-48 * hp - 10 * fanHoverCur.midL).toFixed(1) + 'px,' + (10 - 16 * hp - 16 * fanHoverCur.midL).toFixed(1) + 'px,' + (130 + 55 * fanHoverCur.midL).toFixed(1) + 'px) rotateY(' + (22 + 10 * hp - 16 * fanHoverCur.midL).toFixed(1) + 'deg) scale(' + (0.88 + 0.03 * hp + 0.06 * fanHoverCur.midL).toFixed(3) + ')';
+        if (fanFarL) fanFarL.style.transform = 'translate3d(' + (-86 * hp - 18 * fanHoverCur.farL).toFixed(1) + 'px,' + (22 - 20 * hp - 18 * fanHoverCur.farL).toFixed(1) + 'px,' + (95 + 65 * fanHoverCur.farL).toFixed(1) + 'px) rotateY(' + (30 + 12 * hp - 22 * fanHoverCur.farL).toFixed(1) + 'deg) scale(' + (0.80 + 0.04 * hp + 0.08 * fanHoverCur.farL).toFixed(3) + ')';
+        if (fanMidR) fanMidR.style.transform = 'translate3d(' + (48 * hp + 10 * fanHoverCur.midR).toFixed(1) + 'px,' + (10 - 16 * hp - 16 * fanHoverCur.midR).toFixed(1) + 'px,' + (130 + 55 * fanHoverCur.midR).toFixed(1) + 'px) rotateY(' + (-22 - 10 * hp + 16 * fanHoverCur.midR).toFixed(1) + 'deg) scale(' + (0.88 + 0.03 * hp + 0.06 * fanHoverCur.midR).toFixed(3) + ')';
+        if (fanFarR) fanFarR.style.transform = 'translate3d(' + (86 * hp + 18 * fanHoverCur.farR).toFixed(1) + 'px,' + (22 - 20 * hp - 18 * fanHoverCur.farR).toFixed(1) + 'px,' + (95 + 65 * fanHoverCur.farR).toFixed(1) + 'px) rotateY(' + (-30 - 12 * hp + 22 * fanHoverCur.farR).toFixed(1) + 'deg) scale(' + (0.80 + 0.04 * hp + 0.08 * fanHoverCur.farR).toFixed(3) + ')';
       }
     }
 

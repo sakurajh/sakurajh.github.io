@@ -544,7 +544,8 @@ a:hover { text-decoration: underline; }
   width: 100%;
   max-width: 1260px;
   margin: 0 auto;
-  perspective: 1600px;
+  perspective: 2200px;
+  pointer-events: none;
   will-change: transform;
 }
 
@@ -555,16 +556,19 @@ a:hover { text-decoration: underline; }
   justify-content: center;
   min-height: 380px;
   transform-style: preserve-3d;
+  pointer-events: none;
   transition: transform 0.25s ease-out;
 }
 
-/* 居中银色阳极氧化 MacBook Pro 实体视觉框 */
+/* 居中银色阳极氧化 MacBook Pro 实体视觉框（严格正 Z 平面，避免负 Z 遮挡点击） */
 .stage-macbook {
   position: relative;
   z-index: 6;
   width: 540px;
   max-width: 100%;
   flex-shrink: 0;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 180px) scale(0.92);
   animation: macbookRise 1.05s cubic-bezier(0.16, 1, 0.3, 1) 140ms backwards;
   will-change: transform;
 }
@@ -572,11 +576,11 @@ a:hover { text-decoration: underline; }
 @keyframes macbookRise {
   from {
     opacity: 0;
-    transform: translate3d(0, 42px, 0) scale(0.90);
+    transform: translate3d(0, 42px, 120px) scale(0.84);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 180px) scale(0.92);
   }
 }
 
@@ -764,7 +768,7 @@ a:hover { text-decoration: underline; }
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.22) 0%, transparent 72%);
 }
 
-/* 两侧 3D 扇形展开卡片（开屏从中心弹开 + 空闲呼吸悬浮 + 滚动平滑扩散） */
+/* 两侧 3D 扇形展开卡片（严格正 Z 平面，全卡可悬停可点击） */
 .fan-card {
   position: absolute;
   width: 218px;
@@ -778,8 +782,9 @@ a:hover { text-decoration: underline; }
   text-align: left;
   display: flex;
   flex-direction: column;
+  pointer-events: auto;
   will-change: transform, opacity;
-  transition: box-shadow 0.35s ease;
+  transition: box-shadow 0.35s ease, border-color 0.25s ease;
 }
 
 .fan-float {
@@ -851,7 +856,7 @@ a:hover { text-decoration: underline; }
   padding: 22px 34px 22px 20px;
   --float-dur: 5.4s;
   --float-delay: 0.2s;
-  transform: translate3d(0, 10px, 0) rotateY(22deg) scale(0.94);
+  transform: translate3d(0, 10px, 130px) rotateY(22deg) scale(0.88);
   background: linear-gradient(165deg, #ffffff 0%, #f0f5fb 100%);
   animation: fanUnfoldMidLeft 1.05s cubic-bezier(0.16, 1, 0.3, 1) 260ms backwards;
 }
@@ -862,7 +867,7 @@ a:hover { text-decoration: underline; }
   padding: 22px 68px 22px 18px;
   --float-dur: 6.4s;
   --float-delay: 0.7s;
-  transform: translate3d(0, 22px, 0) rotateY(30deg) scale(0.84);
+  transform: translate3d(0, 22px, 95px) rotateY(30deg) scale(0.80);
   background: linear-gradient(165deg, #16181f 0%, #090b10 100%);
   color: #f5f5f7;
   border-color: rgba(255, 255, 255, 0.1);
@@ -878,7 +883,7 @@ a:hover { text-decoration: underline; }
   padding: 22px 20px 22px 34px;
   --float-dur: 5.8s;
   --float-delay: 0.45s;
-  transform: translate3d(0, 10px, 0) rotateY(-22deg) scale(0.94);
+  transform: translate3d(0, 10px, 130px) rotateY(-22deg) scale(0.88);
   background: linear-gradient(165deg, #ffffff 0%, #eff8f5 100%);
   animation: fanUnfoldMidRight 1.05s cubic-bezier(0.16, 1, 0.3, 1) 260ms backwards;
 }
@@ -890,7 +895,7 @@ a:hover { text-decoration: underline; }
   padding: 22px 18px 22px 68px;
   --float-dur: 6.8s;
   --float-delay: 0.95s;
-  transform: translate3d(0, 22px, 0) rotateY(-30deg) scale(0.84);
+  transform: translate3d(0, 22px, 95px) rotateY(-30deg) scale(0.80);
   background: linear-gradient(165deg, #151923 0%, #080a0f 100%);
   color: #f5f5f7;
   border-color: rgba(255, 255, 255, 0.1);
@@ -898,20 +903,20 @@ a:hover { text-decoration: underline; }
 }
 
 @keyframes fanUnfoldMidLeft {
-  from { opacity: 0; transform: translate3d(170px, 32px, -60px) rotateY(4deg) scale(0.82); }
-  to { opacity: 1; transform: translate3d(0, 10px, 0) rotateY(22deg) scale(0.94); }
+  from { opacity: 0; transform: translate3d(170px, 32px, 90px) rotateY(4deg) scale(0.78); }
+  to { opacity: 1; transform: translate3d(0, 10px, 130px) rotateY(22deg) scale(0.88); }
 }
 @keyframes fanUnfoldFarLeft {
-  from { opacity: 0; transform: translate3d(290px, 44px, -110px) rotateY(6deg) scale(0.72); }
-  to { opacity: 1; transform: translate3d(0, 22px, 0) rotateY(30deg) scale(0.84); }
+  from { opacity: 0; transform: translate3d(290px, 44px, 60px) rotateY(6deg) scale(0.68); }
+  to { opacity: 1; transform: translate3d(0, 22px, 95px) rotateY(30deg) scale(0.80); }
 }
 @keyframes fanUnfoldMidRight {
-  from { opacity: 0; transform: translate3d(-170px, 32px, -60px) rotateY(-4deg) scale(0.82); }
-  to { opacity: 1; transform: translate3d(0, 10px, 0) rotateY(-22deg) scale(0.94); }
+  from { opacity: 0; transform: translate3d(-170px, 32px, 90px) rotateY(-4deg) scale(0.78); }
+  to { opacity: 1; transform: translate3d(0, 10px, 130px) rotateY(-22deg) scale(0.88); }
 }
 @keyframes fanUnfoldFarRight {
-  from { opacity: 0; transform: translate3d(-290px, 44px, -110px) rotateY(-6deg) scale(0.72); }
-  to { opacity: 1; transform: translate3d(0, 22px, 0) rotateY(-30deg) scale(0.84); }
+  from { opacity: 0; transform: translate3d(-290px, 44px, 60px) rotateY(-6deg) scale(0.68); }
+  to { opacity: 1; transform: translate3d(0, 22px, 95px) rotateY(-30deg) scale(0.80); }
 }
 
 .fan-far-left strong,
@@ -3391,6 +3396,8 @@ a:hover { text-decoration: underline; }
 
 @media (max-width: 640px) {
   .floating-dock { display: none; }
+  .utility-dock .util-btn { display: none; }
+  .site-footer { padding-bottom: 68px; }
 }
 
 @media (max-width: 720px) {
@@ -3430,7 +3437,7 @@ a:hover { text-decoration: underline; }
   .studio-hero-title { font-size: 34px; }
   .studio-hero-sub { font-size: 17px; }
   .stage-fan { min-height: auto; }
-  .stage-macbook { width: 100%; }
+  .stage-macbook { width: 100%; transform: none !important; animation: none !important; }
   .macbook-base { width: 104%; left: -2%; }
   .macbook-screen { padding: 20px 14px 14px; }
   .screen-feature h2 { font-size: 14.5px; }

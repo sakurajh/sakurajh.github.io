@@ -1260,11 +1260,12 @@ html.is-focus-mode .post-layout {
 .heading-anchor:focus-visible { opacity: 0.72; }
 .heading-anchor:hover { opacity: 1 !important; }
 
-/* 移动端目录悬浮按钮 & 液态玻璃抽屉 */
+/* 移动端目录悬浮按钮 & 液态玻璃抽屉（锚定左下角，与右下工具栈零重叠） */
 .toc-fab {
   position: fixed;
-  right: 16px;
-  bottom: 70px;
+  left: 16px;
+  right: auto;
+  bottom: 18px;
   z-index: 46;
   display: none;
   align-items: center;

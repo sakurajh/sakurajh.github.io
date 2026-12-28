@@ -38,13 +38,13 @@
 ## 代表技术文章
 
 - [Skills over MCP 实战：给 MCP Server 加载 SKILL.md](https://www.sakura.work.gd/2026/12/17/skills-over-mcp-fastapi-server.html)
-- [CVE-2026-59414 排查：Actuator 路径多一个末尾斜杠导致授权绕过](https://www.sakura.work.gd/2026/12/15/cve-2026-59414-spring-actuator-trailing-slash.html)
-- [GD32H727 发布后，振动节点还要不要上 STM32H7：TCM 与量产取舍](https://www.sakura.work.gd/2026/12/14/gd32h727-vs-stm32h7-tcm-vibration-node.html)
-- [Vite 开发服务器 RCE 漏洞 CVE-2026-140097 加固实录](https://www.sakura.work.gd/2026/12/13/vite-dev-server-rce-cve-2026-140097.html)
-- [不装 SDK：用 FastAPI 写一个无状态 MCP Server 管理 Markdown 笔记](https://www.sakura.work.gd/2026/12/12/fastapi-stateless-mcp-server-notes.html)
-- [STM32C5 换掉 F103：振动节点 ADC+DMA 与 DSP FIR 迁移账](https://www.sakura.work.gd/2026/12/11/stm32c5-replace-f103-adc-dma-fir.html)
-- [Python 3.15 惰性导入实战：给 CLI 和定时脚本做启动瘦身](https://www.sakura.work.gd/2026/12/10/python-315-lazy-imports-cli-startup.html)
-- [JDK 27 紧凑对象头默认开启：一个 Java 对象到底占多少字节](https://www.sakura.work.gd/2026/12/09/jdk27-compact-object-headers-memory.html)
+- [CVE-2026-59414 排查：Actuator 路径多一个末尾斜杠导致授权绕过](https://www.sakura.work.gd/2026/12/15/cve-2026-59414-actuator-trailing-slash-auth-bypass.html)
+- [GD32H727 发布后，振动节点还要不要上 STM32H7：TCM 与量产取舍](https://www.sakura.work.gd/2026/12/14/gd32h727-vibration-node-tcm-tradeoff.html)
+- [Vite 开发服务器 RCE 漏洞 CVE-2026-140097 加固实录](https://www.sakura.work.gd/2026/12/13/vite-cve-2026-140097-dev-server-hardening.html)
+- [不装 SDK：用 FastAPI 写一个无状态 MCP Server 管理 Markdown 笔记](https://www.sakura.work.gd/2026/12/12/mcp-stateless-server-md-notes.html)
+- [STM32C5 换掉 F103：振动节点 ADC+DMA 与 DSP FIR 迁移账](https://www.sakura.work.gd/2026/12/11/stm32c5-f103-adc-dma-cmsis-dsp-fir-migration.html)
+- [Python 3.15 惰性导入实战：给 CLI 和定时脚本做启动瘦身](https://www.sakura.work.gd/2026/12/10/python315-lazy-imports-cli-startup.html)
+- [JDK 27 紧凑对象头默认开启：一个 Java 对象到底占多少字节](https://www.sakura.work.gd/2026/12/09/jdk27-compact-object-headers.html)
 
 ## 引用与抓取说明
 
