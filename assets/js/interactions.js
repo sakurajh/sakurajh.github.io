@@ -32,6 +32,16 @@
   var fanFarL = document.querySelector('[data-fan="far-left"]');
   var fanMidR = document.querySelector('[data-fan="mid-right"]');
   var fanFarR = document.querySelector('[data-fan="far-right"]');
+  var fanHover = { midL: 0, farL: 0, midR: 0, farR: 0 };
+  var fanHoverCur = { midL: 0, farL: 0, midR: 0, farR: 0 };
+  [
+    [fanMidL, 'midL'], [fanFarL, 'farL'],
+    [fanMidR, 'midR'], [fanFarR, 'farR']
+  ].forEach(function (pair) {
+    if (!pair[0]) return;
+    pair[0].addEventListener('mouseenter', function () { fanHover[pair[1]] = 1; });
+    pair[0].addEventListener('mouseleave', function () { fanHover[pair[1]] = 0; });
+  });
 
   var keynoteTrack = document.getElementById('keynoteTrack');
   var keynoteChip = document.getElementById('keynoteChip');
@@ -282,10 +292,14 @@
           if (fanMidR) fanMidR.style.animation = 'none';
           if (fanFarR) fanFarR.style.animation = 'none';
         }
-        if (fanMidL) fanMidL.style.transform = 'translate3d(' + (-48 * hp).toFixed(1) + 'px,' + (10 - 16 * hp).toFixed(1) + 'px,0) rotateY(' + (22 + 10 * hp).toFixed(1) + 'deg) scale(' + (0.94 + 0.03 * hp).toFixed(3) + ')';
-        if (fanFarL) fanFarL.style.transform = 'translate3d(' + (-86 * hp).toFixed(1) + 'px,' + (22 - 20 * hp).toFixed(1) + 'px,0) rotateY(' + (30 + 12 * hp).toFixed(1) + 'deg) scale(' + (0.84 + 0.04 * hp).toFixed(3) + ')';
-        if (fanMidR) fanMidR.style.transform = 'translate3d(' + (48 * hp).toFixed(1) + 'px,' + (10 - 16 * hp).toFixed(1) + 'px,0) rotateY(' + (-22 - 10 * hp).toFixed(1) + 'deg) scale(' + (0.94 + 0.03 * hp).toFixed(3) + ')';
-        if (fanFarR) fanFarR.style.transform = 'translate3d(' + (86 * hp).toFixed(1) + 'px,' + (22 - 20 * hp).toFixed(1) + 'px,0) rotateY(' + (-30 - 12 * hp).toFixed(1) + 'deg) scale(' + (0.84 + 0.04 * hp).toFixed(3) + ')';
+        fanHoverCur.midL = lerp(fanHoverCur.midL, fanHover.midL, 0.16);
+        fanHoverCur.farL = lerp(fanHoverCur.farL, fanHover.farL, 0.16);
+        fanHoverCur.midR = lerp(fanHoverCur.midR, fanHover.midR, 0.16);
+        fanHoverCur.farR = lerp(fanHoverCur.farR, fanHover.farR, 0.16);
+        if (fanMidL) fanMidL.style.transform = 'translate3d(' + (-48 * hp - 10 * fanHoverCur.midL).toFixed(1) + 'px,' + (10 - 16 * hp - 16 * fanHoverCur.midL).toFixed(1) + 'px,' + (34 * fanHoverCur.midL).toFixed(1) + 'px) rotateY(' + (22 + 10 * hp - 16 * fanHoverCur.midL).toFixed(1) + 'deg) scale(' + (0.94 + 0.03 * hp + 0.06 * fanHoverCur.midL).toFixed(3) + ')';
+        if (fanFarL) fanFarL.style.transform = 'translate3d(' + (-86 * hp - 18 * fanHoverCur.farL).toFixed(1) + 'px,' + (22 - 20 * hp - 18 * fanHoverCur.farL).toFixed(1) + 'px,' + (44 * fanHoverCur.farL).toFixed(1) + 'px) rotateY(' + (30 + 12 * hp - 22 * fanHoverCur.farL).toFixed(1) + 'deg) scale(' + (0.84 + 0.04 * hp + 0.08 * fanHoverCur.farL).toFixed(3) + ')';
+        if (fanMidR) fanMidR.style.transform = 'translate3d(' + (48 * hp + 10 * fanHoverCur.midR).toFixed(1) + 'px,' + (10 - 16 * hp - 16 * fanHoverCur.midR).toFixed(1) + 'px,' + (34 * fanHoverCur.midR).toFixed(1) + 'px) rotateY(' + (-22 - 10 * hp + 16 * fanHoverCur.midR).toFixed(1) + 'deg) scale(' + (0.94 + 0.03 * hp + 0.06 * fanHoverCur.midR).toFixed(3) + ')';
+        if (fanFarR) fanFarR.style.transform = 'translate3d(' + (86 * hp + 18 * fanHoverCur.farR).toFixed(1) + 'px,' + (22 - 20 * hp - 18 * fanHoverCur.farR).toFixed(1) + 'px,' + (44 * fanHoverCur.farR).toFixed(1) + 'px) rotateY(' + (-30 - 12 * hp + 22 * fanHoverCur.farR).toFixed(1) + 'deg) scale(' + (0.84 + 0.04 * hp + 0.08 * fanHoverCur.farR).toFixed(3) + ')';
       }
     }
 
@@ -879,5 +893,633 @@
       });
       h.appendChild(a);
     });
+  }
+
+  /* ============ 15. 文章点赞（粒子爆裂动画）+ 本地收藏夹抽屉 ============ */
+  var LIKE_KEY = 'sakura-likes-v1';
+  var likeBtn = document.getElementById('likeBtn');
+  if (likeBtn) {
+    var likeKey = likeBtn.getAttribute('data-like-key') || window.location.pathname;
+    var likeCountEl = document.getElementById('likeCount');
+    var likeStore = {};
+    try { likeStore = JSON.parse(localStorage.getItem(LIKE_KEY) || '{}') || {}; } catch (e) {}
+    var likeState = likeStore[likeKey] || { count: 0, liked: false };
+    var renderLike = function () {
+      likeBtn.classList.toggle('is-liked', !!likeState.liked);
+      likeBtn.setAttribute('aria-pressed', likeState.liked ? 'true' : 'false');
+      if (likeCountEl) likeCountEl.textContent = String(likeState.count || 0);
+    };
+    renderLike();
+
+    var burstParticles = function (host) {
+      if (reduceMotion) return;
+      var colors = ['#0071e3', '#38bdf8', '#fbbf24', '#34d399', '#818cf8'];
+      for (var i = 0; i < 12; i++) {
+        var dot = document.createElement('span');
+        dot.className = 'like-particle';
+        var ang = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.25;
+        var dist = 28 + Math.random() * 26;
+        dot.style.background = colors[i % colors.length];
+        dot.style.setProperty('--px', (Math.cos(ang) * dist).toFixed(1) + 'px');
+        dot.style.setProperty('--py', (Math.sin(ang) * dist).toFixed(1) + 'px');
+        host.appendChild(dot);
+        setTimeout((function (el) { return function () { if (el.parentNode) el.parentNode.removeChild(el); }; })(dot), 680);
+      }
+    };
+
+    likeBtn.addEventListener('click', function () {
+      if (likeState.liked) {
+        likeState.liked = false;
+        likeState.count = Math.max(0, (likeState.count || 1) - 1);
+      } else {
+        likeState.liked = true;
+        likeState.count = (likeState.count || 0) + 1;
+        burstParticles(likeBtn);
+        showToast('感谢点赞，欢迎收藏或分享给朋友');
+      }
+      likeStore[likeKey] = likeState;
+      try { localStorage.setItem(LIKE_KEY, JSON.stringify(likeStore)); } catch (e) {}
+      renderLike();
+    });
+  }
+
+  /* 稍后阅读 / 收藏夹（全站同步） */
+  var BM_KEY = 'sakura-bookmarks-v1';
+  var bmDrawer = document.getElementById('bookmarksDrawer');
+  var bmListEl = document.getElementById('bookmarksList');
+  var bmBadge = document.getElementById('bookmarksBadge');
+  var utilBmBadge = document.getElementById('utilBookmarksBadge');
+  var bmCountLabel = document.getElementById('bookmarksCountLabel');
+
+  function getBookmarks() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(BM_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function saveBookmarks(list) {
+    try { localStorage.setItem(BM_KEY, JSON.stringify(list)); } catch (e) {}
+    syncBookmarksUI();
+  }
+
+  function escBm(s) {
+    return String(s || '').replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function syncBookmarksUI() {
+    var list = getBookmarks();
+    var map = {};
+    list.forEach(function (item) { map[item.url] = true; });
+    [bmBadge, utilBmBadge].forEach(function (b) {
+      if (!b) return;
+      b.textContent = String(list.length);
+      b.hidden = list.length === 0;
+    });
+    if (bmCountLabel) bmCountLabel.textContent = list.length + ' 篇已收藏';
+
+    document.querySelectorAll('[data-bookmark-toggle]').forEach(function (btn) {
+      var u = btn.getAttribute('data-bm-url') || window.location.pathname;
+      var on = !!map[u];
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var txt = btn.querySelector('.bm-text');
+      if (txt) txt.textContent = on ? '已收藏' : '收藏';
+    });
+
+    if (bmListEl) {
+      if (!list.length) {
+        bmListEl.innerHTML = '<p class="bm-empty">还没有收藏文章。<br>点击首页列表或文章底部的「收藏」图标，随时加入稍后阅读清单。</p>';
+      } else {
+        bmListEl.innerHTML = list.map(function (item) {
+          return '<div class="bm-item">' +
+            '<a class="bm-item-link" href="' + escBm(item.url) + '">' +
+            '<b>' + escBm(item.title) + '</b>' +
+            '<span>' + escBm(item.date || '') + (item.cat ? ' · ' + escBm(item.cat) : '') + '</span>' +
+            '</a>' +
+            '<button type="button" class="bm-remove-btn" data-bm-remove="' + escBm(item.url) + '" aria-label="移除收藏">✕</button>' +
+            '</div>';
+        }).join('');
+      }
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var tog = e.target.closest('[data-bookmark-toggle]');
+    if (tog) {
+      e.preventDefault();
+      var url = tog.getAttribute('data-bm-url') || window.location.pathname;
+      var title = tog.getAttribute('data-bm-title') || document.title;
+      var date = tog.getAttribute('data-bm-date') || '';
+      var cat = tog.getAttribute('data-bm-cat') || '';
+      var list = getBookmarks();
+      var idx = list.findIndex(function (x) { return x.url === url; });
+      if (idx > -1) {
+        list.splice(idx, 1);
+        showToast('已从收藏夹移除');
+      } else {
+        list.unshift({ url: url, title: title, date: date, cat: cat });
+        showToast('已加入稍后阅读收藏夹');
+      }
+      saveBookmarks(list);
+      return;
+    }
+    var rem = e.target.closest('[data-bm-remove]');
+    if (rem) {
+      var rUrl = rem.getAttribute('data-bm-remove');
+      saveBookmarks(getBookmarks().filter(function (x) { return x.url !== rUrl; }));
+      return;
+    }
+    if (e.target.closest('[data-open-bookmarks]') && bmDrawer) {
+      syncBookmarksUI();
+      bmDrawer.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+  });
+
+  if (bmDrawer) {
+    var closeBm = function () {
+      bmDrawer.hidden = true;
+      document.body.style.overflow = '';
+    };
+    var bmClose = document.getElementById('bookmarksClose');
+    var bmClear = document.getElementById('bookmarksClear');
+    if (bmClose) bmClose.addEventListener('click', closeBm);
+    if (bmClear) bmClear.addEventListener('click', function () {
+      saveBookmarks([]);
+      showToast('收藏夹已清空');
+    });
+    bmDrawer.addEventListener('click', function (e) { if (e.target === bmDrawer) closeBm(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !bmDrawer.hidden) closeBm(); });
+  }
+  syncBookmarksUI();
+
+  /* ============ 16. 专注阅读模式 ============ */
+  var focusBtn = document.getElementById('focusModeBtn');
+  var exitFocusBtn = document.getElementById('exitFocusBtn');
+  if (focusBtn) {
+    var setFocusMode = function (on) {
+      root.classList.toggle('is-focus-mode', on);
+      focusBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var sp = focusBtn.querySelector('span');
+      if (sp) sp.textContent = on ? '退出专注' : '专注阅读';
+      if (exitFocusBtn) exitFocusBtn.hidden = !on;
+    };
+    focusBtn.addEventListener('click', function () { setFocusMode(!root.classList.contains('is-focus-mode')); });
+    if (exitFocusBtn) exitFocusBtn.addEventListener('click', function () { setFocusMode(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && root.classList.contains('is-focus-mode')) setFocusMode(false);
+    });
+  }
+
+  /* ============ 17. 纯 JS 离线 ISO-18004 二维码引擎 + 分享海报 PNG 导出 ============ */
+  var QR_EXP = new Uint8Array(512), QR_LOG = new Uint8Array(256);
+  (function () {
+    var x = 1;
+    for (var i = 0; i < 255; i++) {
+      QR_EXP[i] = x; QR_LOG[x] = i;
+      x <<= 1; if (x & 0x100) x ^= 0x11d;
+    }
+    for (var j = 255; j < 512; j++) QR_EXP[j] = QR_EXP[j - 255];
+  })();
+
+  function gfMul(a, b) { return (a && b) ? QR_EXP[QR_LOG[a] + QR_LOG[b]] : 0; }
+  function rsGenPoly(deg) {
+    var p = [1];
+    for (var i = 0; i < deg; i++) {
+      var next = new Array(p.length + 1).fill(0);
+      var factor = QR_EXP[i];
+      for (var j = 0; j < p.length; j++) {
+        next[j] ^= p[j];
+        next[j + 1] ^= gfMul(p[j], factor);
+      }
+      p = next;
+    }
+    return p;
+  }
+  function rsEncode(data, ecLen) {
+    var gen = rsGenPoly(ecLen);
+    var res = new Uint8Array(ecLen);
+    for (var i = 0; i < data.length; i++) {
+      var f = data[i] ^ res[0];
+      for (var j = 0; j < ecLen - 1; j++) res[j] = res[j + 1] ^ gfMul(gen[j + 1], f);
+      res[ecLen - 1] = gfMul(gen[ecLen], f);
+    }
+    return res;
+  }
+
+  /* Version 1..10, EC Level L: [ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data] */
+  var QR_VER_L = [
+    null,
+    [7, 1, 19, 0, 0], [10, 1, 34, 0, 0], [15, 1, 55, 0, 0], [20, 1, 80, 0, 0], [26, 1, 108, 0, 0],
+    [18, 2, 68, 0, 0], [20, 2, 78, 0, 0], [24, 2, 97, 0, 0], [30, 2, 116, 0, 0], [18, 2, 68, 2, 69]
+  ];
+  var QR_ALIGN = [null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+  var QR_VER_BITS = { 7: 0x07c94, 8: 0x085bc, 9: 0x09a99, 10: 0x0a4d3 };
+  var QR_FMT_L = [0x77c4, 0x72f3, 0x7daa, 0x789d, 0x662f, 0x6318, 0x6c41, 0x6976];
+
+  function encodeQrMatrix(text) {
+    var bytes = typeof TextEncoder !== 'undefined'
+      ? Array.prototype.slice.call(new TextEncoder().encode(text))
+      : Array.prototype.map.call(unescape(encodeURIComponent(text)), function (c) { return c.charCodeAt(0); });
+    var ver = 1;
+    for (; ver <= 10; ver++) {
+      var cfg = QR_VER_L[ver];
+      var cap = cfg[1] * cfg[2] + cfg[3] * cfg[4];
+      var hdrBytes = ver < 10 ? 2 : 3;
+      if (bytes.length + hdrBytes <= cap) break;
+    }
+    if (ver > 10) { ver = 10; bytes = bytes.slice(0, 268); }
+    var spec = QR_VER_L[ver];
+    var totalData = spec[1] * spec[2] + spec[3] * spec[4];
+    var bits = [];
+    var pushBits = function (val, len) { for (var b = len - 1; b >= 0; b--) bits.push((val >> b) & 1); };
+    pushBits(4, 4); /* Byte mode */
+    pushBits(bytes.length, ver < 10 ? 8 : 16);
+    for (var bi = 0; bi < bytes.length; bi++) pushBits(bytes[bi], 8);
+    var maxBits = totalData * 8;
+    for (var t = 0; t < 4 && bits.length < maxBits; t++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    var codewords = [];
+    for (var ci = 0; ci < bits.length; ci += 8) {
+      var cw = 0;
+      for (var k = 0; k < 8; k++) cw = (cw << 1) | bits[ci + k];
+      codewords.push(cw);
+    }
+    var padToggle = 0;
+    while (codewords.length < totalData) { codewords.push(padToggle ? 0x11 : 0xec); padToggle ^= 1; }
+
+    var dBlocks = [], eBlocks = [], pos = 0;
+    var addBlocks = function (cnt, len) {
+      for (var b = 0; b < cnt; b++) {
+        var blk = codewords.slice(pos, pos + len);
+        pos += len;
+        dBlocks.push(blk);
+        eBlocks.push(rsEncode(blk, spec[0]));
+      }
+    };
+    addBlocks(spec[1], spec[2]);
+    addBlocks(spec[3], spec[4]);
+
+    var stream = [];
+    var maxD = Math.max(spec[2], spec[4]);
+    for (var di = 0; di < maxD; di++) {
+      for (var bn = 0; bn < dBlocks.length; bn++) if (di < dBlocks[bn].length) stream.push(dBlocks[bn][di]);
+    }
+    for (var ei = 0; ei < spec[0]; ei++) {
+      for (var eb = 0; eb < eBlocks.length; eb++) stream.push(eBlocks[eb][ei]);
+    }
+
+    var n = ver * 4 + 17;
+    var mat = [], fn = [];
+    for (var r = 0; r < n; r++) { mat.push(new Uint8Array(n)); fn.push(new Uint8Array(n)); }
+    var setFn = function (r, c, v) { if (r >= 0 && r < n && c >= 0 && c < n) { mat[r][c] = v ? 1 : 0; fn[r][c] = 1; } };
+    var drawFinder = function (tr, tc) {
+      for (var dr = -1; dr <= 7; dr++) {
+        for (var dc = -1; dc <= 7; dc++) {
+          var inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          var dark = inBox && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+          setFn(tr + dr, tc + dc, dark ? 1 : 0);
+        }
+      }
+    };
+    drawFinder(0, 0); drawFinder(0, n - 7); drawFinder(n - 7, 0);
+    for (var ti = 8; ti < n - 8; ti++) { setFn(6, ti, ti % 2 === 0 ? 1 : 0); setFn(ti, 6, ti % 2 === 0 ? 1 : 0); }
+    setFn(4 * ver + 9, 8, 1);
+    var ac = QR_ALIGN[ver];
+    for (var ai = 0; ai < ac.length; ai++) {
+      for (var aj = 0; aj < ac.length; aj++) {
+        var ar = ac[ai], acl = ac[aj];
+        if ((ar < 9 && acl < 9) || (ar < 9 && acl > n - 10) || (ar > n - 10 && acl < 9)) continue;
+        for (var dr = -2; dr <= 2; dr++) for (var dc = -2; dc <= 2; dc++) {
+          setFn(ar + dr, acl + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1 ? 1 : 0);
+        }
+      }
+    }
+    for (var fi = 0; fi < 9; fi++) { if (fi !== 6) { fn[8][fi] = 1; fn[fi][8] = 1; } }
+    for (var fj = 0; fj < 8; fj++) { fn[8][n - 1 - fj] = 1; fn[n - 1 - fj][8] = 1; }
+    if (ver >= 7 && QR_VER_BITS[ver]) {
+      var vb = QR_VER_BITS[ver];
+      for (var vi = 0; vi < 18; vi++) {
+        var bit = (vb >> vi) & 1;
+        setFn(Math.floor(vi / 3), n - 11 + (vi % 3), bit);
+        setFn(n - 11 + (vi % 3), Math.floor(vi / 3), bit);
+      }
+    }
+
+    var bitIdx = 0, totalStreamBits = stream.length * 8, up = true;
+    for (var col = n - 1; col >= 1; col -= 2) {
+      if (col === 6) col--;
+      for (var step = 0; step < n; step++) {
+        var row = up ? (n - 1 - step) : step;
+        for (var off = 0; off < 2; off++) {
+          var cc = col - off;
+          if (fn[row][cc]) continue;
+          var bVal = 0;
+          if (bitIdx < totalStreamBits) bVal = (stream[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+          bitIdx++;
+          mat[row][cc] = bVal ^ (((row + cc) % 2 === 0) ? 1 : 0); /* Mask 0 */
+        }
+      }
+      up = !up;
+    }
+
+    var fmt = QR_FMT_L[0];
+    var fCoords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+    var fCoords2 = [[n-1,8],[n-2,8],[n-3,8],[n-4,8],[n-5,8],[n-6,8],[n-7,8],[8,n-8],[8,n-7],[8,n-6],[8,n-5],[8,n-4],[8,n-3],[8,n-2],[8,n-1]];
+    for (var fk = 0; fk < 15; fk++) {
+      var fb = (fmt >> (14 - fk)) & 1;
+      mat[fCoords1[fk][0]][fCoords1[fk][1]] = fb;
+      mat[fCoords2[fk][0]][fCoords2[fk][1]] = fb;
+    }
+    return mat;
+  }
+
+  function drawQrOnCanvas(canvas, text) {
+    if (!canvas) return;
+    var mat = encodeQrMatrix(text);
+    var n = mat.length;
+    var quiet = 3;
+    var size = canvas.width || 208;
+    var cell = Math.floor(size / (n + quiet * 2));
+    var offset = Math.floor((size - cell * n) / 2);
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = '#111318';
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (mat[r][c]) ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+      }
+    }
+    return mat;
+  }
+
+  function generatePosterPng(title, excerpt, url) {
+    var c = document.createElement('canvas');
+    c.width = 900; c.height = 1200;
+    var ctx = c.getContext('2d');
+    var bg = ctx.createLinearGradient(0, 0, 900, 1200);
+    bg.addColorStop(0, '#f8fafd'); bg.addColorStop(0.55, '#eef5ff'); bg.addColorStop(1, '#f5f5f7');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, 900, 1200);
+
+    var g1 = ctx.createRadialGradient(180, 160, 0, 180, 160, 380);
+    g1.addColorStop(0, 'rgba(0,113,227,0.18)'); g1.addColorStop(1, 'rgba(0,113,227,0)');
+    ctx.fillStyle = g1; ctx.fillRect(0, 0, 900, 1200);
+
+    /* 液态玻璃主体卡片 */
+    var rx = 56, ry = 56, rw = 788, rh = 1088, rad = 40;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(rx + rad, ry); ctx.arcTo(rx + rw, ry, rx + rw, ry + rh, rad);
+    ctx.arcTo(rx + rw, ry + rh, rx, ry + rh, rad); ctx.arcTo(rx, ry + rh, rx, ry, rad);
+    ctx.arcTo(rx, ry, rx + rw, ry, rad); ctx.closePath();
+    ctx.fillStyle = 'rgba(255,255,255,0.88)';
+    ctx.shadowColor = 'rgba(15,23,42,0.14)'; ctx.shadowBlur = 44; ctx.shadowOffsetY = 18;
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(15,23,42,0.08)'; ctx.stroke();
+    ctx.restore();
+
+    /* 顶栏标识 */
+    ctx.fillStyle = '#0071e3';
+    ctx.fillRect(108, 120, 44, 44);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 24px sans-serif'; ctx.fillText('赵', 118, 151);
+    ctx.fillStyle = '#1d1d1f'; ctx.font = 'bold 26px sans-serif'; ctx.fillText('赵华的个人博客', 168, 151);
+    ctx.fillStyle = '#6e6e73'; ctx.font = '20px monospace'; ctx.fillText('www.sakura.work.gd', 108, 198);
+
+    /* 自动换行绘制标题 */
+    var wrapText = function (txt, x, y, maxW, lineH, maxLines) {
+      var line = '', count = 0;
+      for (var i = 0; i < txt.length; i++) {
+        var test = line + txt[i];
+        if (ctx.measureText(test).width > maxW && line) {
+          ctx.fillText(line, x, y);
+          line = txt[i]; y += lineH; count++;
+          if (count >= maxLines - 1) {
+            var rest = line + txt.slice(i + 1);
+            while (ctx.measureText(rest + '…').width > maxW && rest.length > 1) rest = rest.slice(0, -1);
+            ctx.fillText(rest + (rest.length < line.length + txt.length - i - 1 ? '…' : ''), x, y);
+            return y + lineH;
+          }
+        } else { line = test; }
+      }
+      if (line) { ctx.fillText(line, x, y); y += lineH; }
+      return y;
+    };
+
+    ctx.fillStyle = '#1d1d1f';
+    ctx.font = 'bold 46px "Microsoft YaHei", "PingFang SC", sans-serif';
+    var nextY = wrapText(title, 108, 300, 684, 66, 4);
+
+    ctx.fillStyle = '#52525b';
+    ctx.font = '26px "Microsoft YaHei", "PingFang SC", sans-serif';
+    wrapText(excerpt || 'STM32 嵌入式、后端架构与科学计算的工程实战笔记。', 108, nextY + 34, 684, 44, 4);
+
+    /* 底部二维码区域 */
+    ctx.strokeStyle = 'rgba(15,23,42,0.10)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(108, 848); ctx.lineTo(792, 848); ctx.stroke();
+
+    var qrC = document.createElement('canvas');
+    qrC.width = 220; qrC.height = 220;
+    drawQrOnCanvas(qrC, url);
+    ctx.drawImage(qrC, 108, 882, 210, 210);
+
+    ctx.fillStyle = '#1d1d1f'; ctx.font = 'bold 28px "Microsoft YaHei", sans-serif';
+    ctx.fillText('扫码阅读全文', 348, 956);
+    ctx.fillStyle = '#6e6e73'; ctx.font = '22px "Microsoft YaHei", sans-serif';
+    ctx.fillText('STM32 · Java · MySQL · FastAPI · GROMACS', 348, 1002);
+    ctx.fillStyle = '#0071e3'; ctx.font = '20px monospace';
+    ctx.fillText(url.length > 44 ? url.slice(0, 44) + '…' : url, 348, 1054);
+
+    return c.toDataURL('image/png');
+  }
+
+  var shareModal = document.getElementById('shareModal');
+  if (shareModal) {
+    var shareQrCanvas = document.getElementById('shareQrCanvas');
+    var shareModalTitle = document.getElementById('shareModalTitle');
+    var shareModalUrl = document.getElementById('shareModalUrl');
+    var sharePosterBtn = document.getElementById('sharePosterBtn');
+    var shareCopyBtn = document.getElementById('shareCopyBtn');
+    var shareClose = document.getElementById('shareClose');
+
+    var getPageInfo = function () {
+      var h1 = document.querySelector('.post-hero-card h1, .studio-hero-title, .page-head h1');
+      var metaDesc = document.querySelector('meta[name="description"]');
+      return {
+        title: (h1 && h1.textContent.trim()) || document.title,
+        excerpt: (metaDesc && metaDesc.getAttribute('content')) || '',
+        url: window.location.href
+      };
+    };
+
+    var openShareModal = function () {
+      var info = getPageInfo();
+      if (shareModalTitle) shareModalTitle.textContent = info.title;
+      if (shareModalUrl) shareModalUrl.textContent = info.url;
+      drawQrOnCanvas(shareQrCanvas, info.url);
+      shareModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    };
+
+    var closeShareModal = function () {
+      shareModal.hidden = true;
+      document.body.style.overflow = '';
+    };
+
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-open-share]')) openShareModal();
+      var ms = e.target.closest('[data-modal-share]');
+      if (ms) {
+        var info = getPageInfo();
+        var k = ms.getAttribute('data-modal-share');
+        if (k === 'weibo') window.open('https://service.weibo.com/share/share.php?url=' + encodeURIComponent(info.url) + '&title=' + encodeURIComponent(info.title), '_blank', 'width=620,height=540');
+        if (k === 'x') window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(info.url) + '&text=' + encodeURIComponent(info.title), '_blank', 'width=620,height=540');
+      }
+    });
+
+    if (shareClose) shareClose.addEventListener('click', closeShareModal);
+    shareModal.addEventListener('click', function (e) { if (e.target === shareModal) closeShareModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !shareModal.hidden) closeShareModal(); });
+
+    if (shareCopyBtn) {
+      shareCopyBtn.addEventListener('click', function () {
+        var url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () { showToast('链接已复制'); }).catch(function () { showToast('请手动复制链接'); });
+        } else { showToast('请手动复制链接'); }
+      });
+    }
+
+    if (sharePosterBtn) {
+      sharePosterBtn.addEventListener('click', function () {
+        var info = getPageInfo();
+        var dataUrl = generatePosterPng(info.title, info.excerpt, info.url);
+        window.__lastPosterDataUrl = dataUrl;
+        var a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = 'sakura-share-poster.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('分享海报 PNG 已导出');
+      });
+    }
+  }
+
+  /* ============ 18. 归档页 GitHub 风格年度发文热力图 ============ */
+  var hmBox = document.getElementById('archiveHeatmap');
+  if (hmBox) {
+    var rawDates = [];
+    try { rawDates = JSON.parse(hmBox.getAttribute('data-posts-dates') || '[]'); } catch (e) {}
+    var countsByDate = {};
+    var yearsSet = {};
+    rawDates.forEach(function (d) {
+      if (!d || d.length < 10) return;
+      countsByDate[d] = (countsByDate[d] || 0) + 1;
+      yearsSet[d.slice(0, 4)] = true;
+    });
+    var years = Object.keys(yearsSet).sort(function (a, b) { return b.localeCompare(a); });
+    var hmYears = document.getElementById('heatmapYears');
+    var hmGrid = document.getElementById('heatmapGrid');
+    var hmMonths = document.getElementById('heatmapMonths');
+    var hmSummary = document.getElementById('heatmapSummary');
+    var hmTip = document.getElementById('heatmapTip');
+
+    var renderYearHeatmap = function (yr) {
+      var yearNum = parseInt(yr, 10);
+      if (!hmGrid || !yearNum) return;
+      var jan1 = new Date(yearNum, 0, 1);
+      var dec31 = new Date(yearNum, 11, 31);
+      var startDow = jan1.getDay();
+      var cells = [];
+      var totalInYear = 0;
+      var activeDays = 0;
+      var monthCols = {};
+
+      for (var pad = 0; pad < startDow; pad++) {
+        cells.push('<span class="hm-cell hm-pad" aria-hidden="true" style="opacity:0;pointer-events:none"></span>');
+      }
+      var cur = new Date(jan1.getTime());
+      var idx = startDow;
+      while (cur <= dec31) {
+        var mm = String(cur.getMonth() + 1).padStart(2, '0');
+        var dd = String(cur.getDate()).padStart(2, '0');
+        var ds = yearNum + '-' + mm + '-' + dd;
+        if (cur.getDate() === 1) monthCols[Math.floor(idx / 7)] = (cur.getMonth() + 1) + '月';
+        var cnt = countsByDate[ds] || 0;
+        totalInYear += cnt;
+        if (cnt > 0) activeDays++;
+        var lv = cnt === 0 ? 0 : (cnt === 1 ? 1 : (cnt === 2 ? 2 : (cnt === 3 ? 3 : 4)));
+        cells.push('<span class="hm-cell" role="gridcell" data-date="' + ds + '" data-count="' + cnt + '" data-level="' + lv + '" title="' + ds + ' · ' + cnt + ' 篇文章"></span>');
+        cur.setDate(cur.getDate() + 1);
+        idx++;
+      }
+      hmGrid.innerHTML = cells.join('');
+      if (hmMonths) {
+        var mHtml = [];
+        for (var w = 0; w < 53; w++) mHtml.push('<span>' + (monthCols[w] || '') + '</span>');
+        hmMonths.innerHTML = mHtml.join('');
+      }
+      if (hmSummary) hmSummary.textContent = yr + ' 年共发布 ' + totalInYear + ' 篇文章，活跃 ' + activeDays + ' 天';
+      if (hmYears) {
+        hmYears.querySelectorAll('.hm-year-btn').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-hm-year') === yr);
+        });
+      }
+    };
+
+    if (hmYears && years.length) {
+      hmYears.innerHTML = years.map(function (y) {
+        return '<button type="button" class="hm-year-btn" data-hm-year="' + y + '">' + y + '</button>';
+      }).join('');
+      hmYears.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-hm-year]');
+        if (btn) renderYearHeatmap(btn.getAttribute('data-hm-year'));
+      });
+      renderYearHeatmap(years[0]);
+    }
+    if (hmGrid && hmTip) {
+      hmGrid.addEventListener('mouseover', function (e) {
+        var cell = e.target.closest('.hm-cell[data-date]');
+        if (!cell) return;
+        var dt = cell.getAttribute('data-date');
+        var cnt = cell.getAttribute('data-count');
+        hmTip.textContent = dt + ' · ' + (cnt === '0' ? '暂无更新' : cnt + ' 篇文章');
+      });
+    }
+  }
+
+  /* ============ 19. 页脚实时运行计时器（自 2017-04-18）+ 优雅访客统计 ============ */
+  var uptimeEl = document.getElementById('siteUptime');
+  if (uptimeEl) {
+    var startMs = new Date('2017-04-18T00:00:00+08:00').getTime();
+    var tickUptime = function () {
+      var diff = Math.max(0, Date.now() - startMs);
+      var days = Math.floor(diff / 86400000);
+      var hrs = Math.floor((diff % 86400000) / 3600000);
+      var mins = Math.floor((diff % 3600000) / 60000);
+      uptimeEl.textContent = days + ' 天 ' + hrs + ' 小时 ' + mins + ' 分';
+    };
+    tickUptime();
+    setInterval(tickUptime, 30000);
+  }
+
+  /* 仅在正式域名异步加载不蒜子计数，离线/拦截完全静默零报错 */
+  var bszWrap = document.getElementById('busuanziWrap');
+  if (bszWrap && /^(www\.)?(sakura\.work\.gd|sakurajh\.github\.io)$/i.test(window.location.hostname)) {
+    var bs = document.createElement('script');
+    bs.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+    bs.async = true;
+    bs.onload = function () {
+      setTimeout(function () {
+        var pv = document.getElementById('busuanzi_value_site_pv');
+        if (pv && /^\d+$/.test((pv.textContent || '').trim())) bszWrap.hidden = false;
+      }, 600);
+    };
+    bs.onerror = function () { bszWrap.hidden = true; };
+    document.body.appendChild(bs);
   }
 })();

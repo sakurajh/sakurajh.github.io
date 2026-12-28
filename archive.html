@@ -16,6 +16,34 @@ description: "按年份和月份排列的全部技术文章归档。涵盖 Java 
     </header>
 
     {% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+    <section class="heatmap-card hero-enter" id="archiveHeatmap" style="--d:90ms" data-glass-sheen
+             data-posts-dates='[{% for p in site.posts %}"{{ p.date | date: "%Y-%m-%d" }}"{% unless forloop.last %},{% endunless %}{% endfor %}]'
+             aria-label="年度发文热力图">
+      <div class="heatmap-head">
+        <div>
+          <h2>年度发文热力图</h2>
+          <p class="heatmap-sub" id="heatmapSummary">统计中…</p>
+        </div>
+        <div class="heatmap-years" id="heatmapYears" role="tablist" aria-label="选择热力图年份"></div>
+      </div>
+      <div class="heatmap-scroll">
+        <div class="heatmap-months" id="heatmapMonths" aria-hidden="true"></div>
+        <div class="heatmap-grid" id="heatmapGrid" role="grid" aria-label="每日发文统计格子"></div>
+      </div>
+      <div class="heatmap-foot">
+        <span class="heatmap-tip" id="heatmapTip">悬停格子查看当日发文数</span>
+        <div class="heatmap-legend" aria-hidden="true">
+          <span>少</span>
+          <i class="hm-cell" data-level="0"></i>
+          <i class="hm-cell" data-level="1"></i>
+          <i class="hm-cell" data-level="2"></i>
+          <i class="hm-cell" data-level="3"></i>
+          <i class="hm-cell" data-level="4"></i>
+          <span>多</span>
+        </div>
+      </div>
+    </section>
+
     <nav class="cat-jump year-jump" aria-label="快速跳转年份">
       {% for year in posts_by_year %}
       <a class="tag-pill" href="#y-{{ year.name }}">{{ year.name }}<em>{{ year.items.size }}</em></a>

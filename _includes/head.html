@@ -58,6 +58,7 @@
 <link rel="manifest" href="{{ '/manifest.webmanifest' | relative_url }}">
 <link rel="llms" href="{{ '/llms.txt' | relative_url }}">
 
+{% assign _og_img = site.seo.og_image | default: "/assets/img/showcase/lead-silicon-dark.webp" | absolute_url %}
 <!-- Open Graph -->
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
 <meta property="og:title" content="{{ _seo_title | escape }}">
@@ -65,9 +66,9 @@
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="{{ site.seo.og_image | absolute_url }}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="{{ _og_img }}">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
 {% if page.layout == 'post' %}
 <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
 <meta property="article:author" content="{{ site.author }}">
@@ -77,22 +78,35 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ _seo_title | escape }}">
 <meta name="twitter:description" content="{{ _seo_desc | escape }}">
-<meta name="twitter:image" content="{{ site.seo.og_image | absolute_url }}">
+<meta name="twitter:image" content="{{ _og_img }}">
 
-<!-- 结构化数据 -->
+<!-- 结构化数据（JSON-LD） -->
 {% if page.layout == 'post' %}
+{% assign _post_words = page.content | strip_html | size %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": {{ page.title | jsonify }},
   "description": {{ _seo_desc | jsonify }},
-  "image": {{ site.seo.og_image | absolute_url | jsonify }},
+  "image": {{ _og_img | jsonify }},
   "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
   "dateModified": {{ page.date | date_to_xmlschema | jsonify }},
+  "wordCount": {{ _post_words }},
   "inLanguage": "zh-CN",
-  "author": { "@type": "Person", "name": {{ site.author | jsonify }}, "url": {{ site.social.github | jsonify }} },
-  "publisher": { "@type": "Organization", "name": {{ site.title | jsonify }} },
+  "author": {
+    "@type": "Person",
+    "name": {{ site.author | jsonify }},
+    "alternateName": {{ site.nickname | jsonify }},
+    "url": "https://sakurajh.xyz/",
+    "sameAs": ["https://sakurajh.xyz/", "https://blog.sakurajh.xyz/", {{ site.social.github | jsonify }}, {{ site.social.csdn | jsonify }}]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ site.title | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }},
+    "logo": { "@type": "ImageObject", "url": {{ site.avatar | absolute_url | jsonify }} }
+  },
   "mainEntityOfPage": { "@type": "WebPage", "@id": {{ page.url | absolute_url | jsonify }} }
 }
 </script>
@@ -117,12 +131,31 @@
   "url": {{ '/' | absolute_url | jsonify }},
   "description": {{ site.description | strip_newlines | strip | jsonify }},
   "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.sakura.work.gd/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  },
   "author": {
     "@type": "Person",
     "name": {{ site.author | jsonify }},
-    "url": {{ '/' | absolute_url | jsonify }},
-    "sameAs": [{{ site.social.github | jsonify }}, {{ site.social.csdn | jsonify }}]
+    "alternateName": {{ site.nickname | jsonify }},
+    "url": "https://sakurajh.xyz/",
+    "image": {{ site.avatar | absolute_url | jsonify }},
+    "sameAs": ["https://sakurajh.xyz/", "https://blog.sakurajh.xyz/", {{ site.social.github | jsonify }}, {{ site.social.csdn | jsonify }}]
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ site.author | jsonify }},
+  "alternateName": {{ site.nickname | jsonify }},
+  "description": {{ site.bio | jsonify }},
+  "url": "https://sakurajh.xyz/",
+  "image": {{ site.avatar | absolute_url | jsonify }},
+  "sameAs": ["https://www.sakura.work.gd/", "https://sakurajh.xyz/", "https://blog.sakurajh.xyz/", {{ site.social.github | jsonify }}, {{ site.social.csdn | jsonify }}]
 }
 </script>
 {% endif %}

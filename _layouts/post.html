@@ -39,6 +39,10 @@ layout: default
           <span>约 {{ words | divided_by: 400 | plus: 1 }} 分钟阅读</span>
           <span class="meta-dot" aria-hidden="true">·</span>
           <span>{{ words }} 字</span>
+          <button class="meta-focus-btn" id="focusModeBtn" type="button" aria-pressed="false" title="切换专注阅读模式">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/></svg>
+            <span>专注阅读</span>
+          </button>
         </div>
       </header>
 
@@ -47,11 +51,30 @@ layout: default
       </div>
 
       <div class="share-bar" data-glass-sheen>
-        <span class="share-label">分享文章</span>
-        <button class="share-btn" data-share="copy" type="button">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M6 15V6a2 2 0 0 1 2-2h9"/></svg>
-          复制链接
+        <button class="like-btn" id="likeBtn" type="button" data-like-key="{{ page.url | relative_url }}" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>
+          <span class="like-label">觉得有用</span>
+          <b class="like-count" id="likeCount">0</b>
         </button>
+
+        <button class="share-btn bookmark-action-btn" id="bookmarkBtn" type="button"
+                data-bookmark-toggle
+                data-bm-url="{{ page.url | relative_url }}"
+                data-bm-title="{{ page.title | escape }}"
+                data-bm-date="{{ page.date | date: '%Y-%m-%d' }}"
+                data-bm-cat="{{ cat_label | escape }}"
+                aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-3.8L6 21V4.5Z"/></svg>
+          <span class="bm-text">收藏</span>
+        </button>
+
+        <span class="share-divider" aria-hidden="true"></span>
+
+        <button class="share-btn" data-open-share type="button">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h7"/></svg>
+          扫码/海报分享
+        </button>
+        <button class="share-btn" data-share="copy" type="button">复制链接</button>
         <button class="share-btn" data-share="weibo" type="button">微博</button>
         <button class="share-btn" data-share="x" type="button">X</button>
         <button class="share-btn" data-share="print" type="button">打印</button>
@@ -159,6 +182,11 @@ layout: default
     <nav class="toc-drawer-nav" id="tocListMobile"></nav>
   </div>
 </div>
+
+<!-- 专注阅读模式退出悬浮胶囊 -->
+<button class="focus-exit-btn" id="exitFocusBtn" type="button" hidden aria-label="退出专注阅读">
+  <span>退出专注阅读</span>
+</button>
 
 <!-- 阅读位置恢复提示 -->
 <div class="resume-bar" id="resumeBar" hidden>

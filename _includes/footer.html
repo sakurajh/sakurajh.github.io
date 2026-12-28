@@ -1,35 +1,90 @@
 <footer class="site-footer">
   <div class="footer-wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <span class="footer-name">{{ site.author }}</span>
-        <p class="footer-muted">{{ site.bio }}</p>
+    <div class="footer-brand-row">
+      <div class="footer-brand-head">
+        <span class="brand-mark" aria-hidden="true">赵</span>
+        <span class="footer-name">{{ site.title }}</span>
       </div>
-      <div class="footer-links">
-        <a href="{{ site.social.github }}" target="_blank" rel="noopener">GitHub</a>
-        <a href="{{ site.social.csdn }}" target="_blank" rel="noopener">CSDN</a>
-        <a href="{{ site.social.email }}">邮箱</a>
-        <a href="{{ '/subscribe.html' | relative_url }}">RSS 订阅</a>
-        <a href="{{ '/archive.html' | relative_url }}">归档</a>
+      <p class="footer-muted">{{ site.bio }}</p>
+    </div>
+
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>站内导航</h4>
+        <a href="{{ '/' | relative_url }}">首页</a>
+        <a href="{{ '/archive.html' | relative_url }}">文章归档</a>
+        <a href="{{ '/categories.html' | relative_url }}">文章分类</a>
+        <a href="{{ '/tags.html' | relative_url }}">技术标签</a>
+        <a href="{{ '/projects.html' | relative_url }}">开源项目</a>
+        <a href="{{ '/about.html' | relative_url }}">关于与友链</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>技术专栏</h4>
+        <a href="{{ '/categories.html' | relative_url }}#硬件设计">硬件设计 · STM32</a>
+        <a href="{{ '/categories.html' | relative_url }}#踩坑修复">踩坑修复 · Java</a>
+        <a href="{{ '/categories.html' | relative_url }}#软件实战">软件实战 · FastAPI</a>
+        <a href="{{ '/categories.html' | relative_url }}#学习笔记">学习笔记 · 底层原理</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>个人矩阵</h4>
+        <a href="https://sakurajh.xyz/" target="_blank" rel="noopener">数字主页 · sakurajh.xyz</a>
+        <a href="https://blog.sakurajh.xyz/" target="_blank" rel="noopener">备用博客 · blog.sakurajh.xyz</a>
+        <a href="{{ site.social.github }}" target="_blank" rel="noopener">GitHub · sakurajh</a>
+        <a href="{{ site.social.csdn }}" target="_blank" rel="noopener">CSDN 专栏</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>订阅与收录</h4>
+        <a href="{{ '/rss.xml' | relative_url }}">RSS 订阅源</a>
+        <a href="{{ '/sitemap.xml' | relative_url }}">Sitemap 站点地图</a>
+        <a href="{{ '/llms.txt' | relative_url }}">llms.txt · AI 索引</a>
+        <button type="button" class="footer-action-link" data-open-share>扫码 / 海报分享</button>
+        <button type="button" class="footer-action-link" data-open-bookmarks>稍后阅读 / 收藏夹</button>
       </div>
     </div>
+
+    <div class="footer-telemetry">
+      <span class="telemetry-item">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>本站已稳定运行 <strong id="siteUptime">—</strong></span>
+      </span>
+      <span class="telemetry-item telemetry-busuanzi" id="busuanziWrap" hidden>
+        <span>总访问 <strong id="busuanzi_value_site_pv">—</strong></span>
+        <span aria-hidden="true">·</span>
+        <span>访客 <strong id="busuanzi_value_site_uv">—</strong></span>
+      </span>
+    </div>
+
     <div class="footer-bottom">
       <span>Copyright © {{ site.since }}–{{ site.time | date: '%Y' }} {{ site.author }}. 保留所有权利。</span>
-      <span>sakura.work.gd · Jekyll on GitHub Pages</span>
+      <span>sakura.work.gd · Jekyll on GitHub Pages &amp; Aliyun ECS</span>
     </div>
   </div>
 </footer>
 
-<!-- 站内搜索弹层 -->
+<!-- macOS Spotlight 液态玻璃命令搜索面板 -->
 <div class="search-modal" id="searchModal" hidden>
   <div class="search-panel" role="dialog" aria-modal="true" aria-label="站内搜索">
     <div class="search-field">
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.8"/><path d="m19.5 19.5-3.4-3.4"/></svg>
-      <input id="searchInput" type="search" placeholder="搜索文章标题或正文关键词…" autocomplete="off" spellcheck="false">
+      <input id="searchInput" type="search" placeholder="搜索文章标题或正文关键词（支持 ↑↓ 选择，Enter 直达）…" autocomplete="off" spellcheck="false">
       <kbd>ESC</kbd>
     </div>
+    <div class="search-suggest" id="searchSuggest">
+      <div class="search-chip-row" id="searchHot">
+        <span class="search-chip-label">热门</span>
+        <button type="button" class="search-chip" data-hot-kw="STM32">STM32</button>
+        <button type="button" class="search-chip" data-hot-kw="FastAPI">FastAPI</button>
+        <button type="button" class="search-chip" data-hot-kw="MySQL">MySQL</button>
+        <button type="button" class="search-chip" data-hot-kw="MCP">MCP</button>
+        <button type="button" class="search-chip" data-hot-kw="Spring Boot">Spring Boot</button>
+      </div>
+      <div class="search-chip-row" id="searchRecent" hidden></div>
+    </div>
     <div class="search-results" id="searchResults">
-      <p class="search-tip">输入关键词开始搜索，支持文章标题与正文内容</p>
+      <p class="search-tip">输入关键词开始搜索，支持文章标题与正文内容高亮片段</p>
     </div>
     <div class="quick-actions">
       <a href="{{ '/' | relative_url }}">首页</a>
@@ -43,10 +98,87 @@
   </div>
 </div>
 
+<!-- 液态玻璃稍后阅读 / 收藏夹抽屉 -->
+<div class="glass-drawer" id="bookmarksDrawer" hidden>
+  <div class="glass-drawer-panel" role="dialog" aria-modal="true" aria-label="稍后阅读与收藏夹">
+    <div class="glass-drawer-head">
+      <div>
+        <b>稍后阅读 / 收藏夹</b>
+        <span class="drawer-sub" id="bookmarksCountLabel">0 篇已收藏</span>
+      </div>
+      <div class="drawer-head-actions">
+        <button type="button" class="drawer-ghost-btn" id="bookmarksClear">清空</button>
+        <button type="button" class="drawer-close-btn" id="bookmarksClose" aria-label="关闭收藏夹">关闭</button>
+      </div>
+    </div>
+    <div class="bookmarks-list" id="bookmarksList"></div>
+  </div>
+</div>
+
+<!-- 离线二维码 & 分享海报弹窗 -->
+<div class="share-modal" id="shareModal" hidden>
+  <div class="share-modal-panel" role="dialog" aria-modal="true" aria-label="扫码与海报分享">
+    <div class="share-modal-head">
+      <div>
+        <b>扫码 / 海报分享</b>
+        <span class="drawer-sub">100% 离线本地生成 · 零外部请求</span>
+      </div>
+      <button type="button" class="drawer-close-btn" id="shareClose" aria-label="关闭分享弹窗">关闭</button>
+    </div>
+    <div class="share-modal-body">
+      <div class="qr-stage">
+        <canvas id="shareQrCanvas" width="208" height="208" aria-label="当前页面二维码"></canvas>
+      </div>
+      <div class="share-meta">
+        <h3 id="shareModalTitle">{{ site.title }}</h3>
+        <p id="shareModalUrl">https://www.sakura.work.gd/</p>
+      </div>
+      <div class="share-modal-actions">
+        <button type="button" class="pill-solid pill-sm" id="sharePosterBtn">导出分享海报 PNG</button>
+        <button type="button" class="pill-outline pill-sm" id="shareCopyBtn">复制链接</button>
+      </div>
+      <div class="share-modal-quick">
+        <button type="button" class="share-btn" data-modal-share="weibo">分享到微博</button>
+        <button type="button" class="share-btn" data-modal-share="x">分享到 X</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<button class="to-top" id="toTop" type="button" aria-label="回到顶部" hidden>
-  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-</button>
+<!-- 悬浮快捷工具栈（扫码分享 / 收藏夹 / 环形滚动进度回到顶部） -->
+<div class="utility-dock" id="utilityDock" aria-label="页面快捷工具">
+  <button class="util-btn" type="button" data-open-share aria-label="扫码或海报分享" title="扫码 / 海报分享">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h7"/></svg>
+  </button>
+  <button class="util-btn util-bm-btn" type="button" data-open-bookmarks aria-label="打开收藏夹" title="稍后阅读 / 收藏夹">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-3.8L6 21V4.5Z"/></svg>
+    <span class="util-badge" id="utilBookmarksBadge" hidden>0</span>
+  </button>
+  <button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部" hidden>
+    <svg class="ring-svg" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="ring-track" cx="22" cy="22" r="19"/>
+      <circle class="ring-prog" id="toTopRing" cx="22" cy="22" r="19"/>
+    </svg>
+    <svg class="to-top-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 18V6M6 12l6-6 6 6"/></svg>
+  </button>
+</div>
 
-<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+<!-- 液态玻璃文章图片灯箱 -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="图片预览灯箱">
+  <div class="lb-topbar">
+    <span class="lb-counter" id="lbCounter">1 / 1</span>
+    <div class="lb-controls">
+      <button type="button" class="lb-btn" id="lbZoomOut" aria-label="缩小">−</button>
+      <span class="lb-zoom-pct" id="lbZoomPct">100%</span>
+      <button type="button" class="lb-btn" id="lbZoomIn" aria-label="放大">+</button>
+      <button type="button" class="lb-btn" id="lbReset" aria-label="重置缩放">重置</button>
+      <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="关闭灯箱">✕</button>
+    </div>
+  </div>
+  <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">❮</button>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
+  <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="下一张">❯</button>
+  <div class="lb-caption" id="lbCaption" hidden></div>
+</div>
