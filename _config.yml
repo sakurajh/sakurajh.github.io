@@ -22,6 +22,7 @@ seo:
   sogou_verification: "wdWcyoj7Kp"
   so360_verification: ""
   og_image: /assets/img/showcase/lead-silicon-dark.webp
+  cf_web_analytics_token: "c49e7c6a962647f9a8718a5a38598b9b"
 
 # ==================== 导航 ====================
 nav:

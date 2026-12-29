@@ -185,3 +185,7 @@
     }
   })();
 </script>
+{% if site.seo.cf_web_analytics_token and site.seo.cf_web_analytics_token != "" %}
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.seo.cf_web_analytics_token }}"}'></script>
+{% endif %}
