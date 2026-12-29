@@ -16,6 +16,7 @@ since: 2017
 # 各搜索引擎站长平台的验证码，填进去后自动输出 meta 标签
 seo:
   google_verification: "C-HTCemTv1jFIs_dgxWge72irtmLQRLe3w4KMiO-ulw"
+  google_verification_extra: "OupWV8TV6xwmQFrR-JgkmZHcjWEgM9ST3zjVBBrAyq8"
   bing_verification: "0995FA03D5E63FFCF82A3C349B8F10E4"
   baidu_verification: "codeva-KcyJ80wd9U"
   sogou_verification: "wdWcyoj7Kp"

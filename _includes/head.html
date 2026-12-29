@@ -38,6 +38,9 @@
 {% if site.seo.google_verification and site.seo.google_verification != "" %}
 <meta name="google-site-verification" content="{{ site.seo.google_verification }}">
 {% endif %}
+{% if site.seo.google_verification_extra and site.seo.google_verification_extra != "" %}
+<meta name="google-site-verification" content="{{ site.seo.google_verification_extra }}">
+{% endif %}
 {% if site.seo.bing_verification and site.seo.bing_verification != "" %}
 <meta name="msvalidate.01" content="{{ site.seo.bing_verification }}">
 {% endif %}
